@@ -1,0 +1,31 @@
+棒球隊管理與報名系統 V1.5 桌面版（Windows EXE / Mac DMG）
+
+一、Windows 免安裝版（已附）
+  1. 解壓縮 BaseballRoster-1.5.0-win-x64.zip 到任一資料夾（例如 D:\棒球隊管理與報名系統）。
+  2. 雙擊「棒球隊管理與報名系統.exe」即可使用，不需網路。
+  3. 第一次開啟若出現「Windows 已保護您的電腦」：按「其他資訊」→「仍要執行」。
+     （原因：程式沒有購買數位簽章，不是病毒。）
+  4. 可在 exe 上按右鍵 →「傳送到」→「桌面（建立捷徑）」。
+
+二、Windows 安裝版 .exe 與 Mac .dmg（用 GitHub 免費自動打包）
+  1. 登入 GitHub → 建立新 repository（建議設為 Private）。
+  2. 把本專案資料夾內所有檔案上傳（包含隱藏資料夾 .github）。
+     ※ 網頁上傳若看不到 .github，可在 repository 內「Add file → Create new file」，
+       檔名輸入 .github/workflows/build.yml，內容貼上本專案同名檔案。
+  3. 到 Actions 分頁 → 左側「打包 EXE 與 DMG」→ Run workflow。
+  4. 約 5–10 分鐘後，點進完成的執行紀錄，最下方 Artifacts 可下載：
+       安裝檔-Windows：BaseballRoster-Setup-1.5.0.exe（安裝版）
+       安裝檔-macOS ：BaseballRoster-1.5.0-mac.dmg（Intel 與 M 系列晶片都可用）
+
+三、Mac 第一次開啟
+  1. 打開 .dmg，把「棒球隊管理與報名系統」拖進「應用程式」。
+  2. 在應用程式裡對它按右鍵 →「打開」→ 再按「打開」。
+  3. 若顯示「已損毀」或無法打開：系統設定 → 隱私權與安全性 → 最下方按「強制打開」；
+     仍不行可在「終端機」輸入：xattr -cr "/Applications/棒球隊管理與報名系統.app"
+
+四、資料與備份
+  ‧ 桌面版的資料存在這台電腦的程式資料夾，和瀏覽器版不互通。
+  ‧ 從瀏覽器版搬過來：瀏覽器版「設定 → 備份與還原 → 下載備份」，
+    再到桌面版「設定 → 備份與還原 → 還原」。
+  ‧ 備份檔含學生個資，請勿上傳到公開雲端或傳到群組。
+  ‧ 選單「說明 → 資料存放位置」可打開資料夾。

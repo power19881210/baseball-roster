@@ -1,0 +1,47 @@
+{
+  "name": "baseball-roster",
+  "productName": "棒球隊管理與報名系統",
+  "version": "1.5.0",
+  "description": "國小棒球隊球員管理與比賽報名系統",
+  "main": "main.js",
+  "author": "屏東縣復興國小",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "tw.baseball.roster",
+    "productName": "棒球隊管理與報名系統",
+    "artifactName": "BaseballRoster-${version}-${os}-${arch}.${ext}",
+    "files": ["main.js", "app/**/*", "build/icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "棒球隊管理與報名系統",
+      "artifactName": "BaseballRoster-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "BaseballRoster-Portable-${version}.${ext}" },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": { "title": "棒球隊管理與報名系統 ${version}", "artifactName": "BaseballRoster-${version}-mac.${ext}" }
+  }
+}
