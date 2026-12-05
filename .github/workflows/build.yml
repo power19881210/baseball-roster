@@ -19,7 +19,7 @@ jobs:
       - run: npm install
       - id: ver
         shell: bash
-        run: echo "v=$(node -p \"require('./package.json').version\")" >> $GITHUB_OUTPUT
+        run: echo "v=$(node -p 'require("./package.json").version')" >> $GITHUB_OUTPUT
       - name: 打包 Windows
         if: runner.os == 'Windows'
         run: npm run dist:win
