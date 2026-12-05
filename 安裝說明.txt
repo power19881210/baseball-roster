@@ -1,7 +1,7 @@
-棒球隊管理與報名系統 V1.5 桌面版（Windows EXE / Mac DMG）
+棒球隊管理與報名系統 V1.6 桌面版（Windows EXE / Mac DMG）
 
 一、Windows 免安裝版（已附）
-  1. 解壓縮 BaseballRoster-1.5.0-win-x64.zip 到任一資料夾（例如 D:\棒球隊管理與報名系統）。
+  1. 解壓縮 BaseballRoster-1.6.0-win-x64.zip 到任一資料夾（例如 D:\棒球隊管理與報名系統）。
   2. 雙擊「棒球隊管理與報名系統.exe」即可使用，不需網路。
   3. 第一次開啟若出現「Windows 已保護您的電腦」：按「其他資訊」→「仍要執行」。
      （原因：程式沒有購買數位簽章，不是病毒。）
@@ -14,8 +14,8 @@
        檔名輸入 .github/workflows/build.yml，內容貼上本專案同名檔案。
   3. 到 Actions 分頁 → 左側「打包 EXE 與 DMG」→ Run workflow。
   4. 約 5–10 分鐘後，點進完成的執行紀錄，最下方 Artifacts 可下載：
-       安裝檔-Windows：BaseballRoster-Setup-1.5.0.exe（安裝版）
-       安裝檔-macOS ：BaseballRoster-1.5.0-mac.dmg（Intel 與 M 系列晶片都可用）
+       安裝檔-Windows：BaseballRoster-Setup-1.6.0.exe（安裝版）
+       安裝檔-macOS ：BaseballRoster-1.6.0-mac.dmg（Intel 與 M 系列晶片都可用）
 
 三、Mac 第一次開啟
   1. 打開 .dmg，把「棒球隊管理與報名系統」拖進「應用程式」。
