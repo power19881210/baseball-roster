@@ -153,6 +153,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
 .door.d1{background:linear-gradient(160deg,#eaf6ee,#fff 60%)}.door.d2{background:linear-gradient(160deg,#fbefe6,#fff 60%)}
 .hmini{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 @media(max-width:700px){.doors{grid-template-columns:1fr}.door{min-height:150px;padding:20px}}
+.hcredit{margin:22px 0 0;font-size:14px;color:var(--mut);line-height:1.7}.foot .credit{font-size:13px}.foot a,.hcredit a{color:inherit}
 .lvpick{display:flex;gap:8px;flex-wrap:wrap}
 .lvpick button{font:inherit;font-weight:700;font-size:16px;display:grid;gap:2px;text-align:start;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer;min-width:150px}
 .lvpick button small{font-weight:400;font-size:12px;color:var(--mut)}
@@ -250,6 +251,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
    <button class="door d2" data-go="match"><span class="dic">🏆</span><b>比賽報名</b><span class="ds" id="hM"></span><span class="dl2">比賽清單・選球員・報名表・秩序冊・PDF 套印</span></button>
   </div>
   <div id="hMini" class="hmini"><button class="btn" data-go="data">⚙ 設定</button><button class="btn" data-gosg="staff">領隊・教練・管理</button><button class="btn" data-go="help">使用說明</button><button class="btn" id="hBak">下載備份</button></div>
+  <p class="hcredit">設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作<br>聯絡：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a>・本程式免費使用，請勿拿來營利。</p>
 </section>
 <section class="view" id="v-players">
   <div class="bar">
@@ -696,6 +698,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
     <dt>欄位順序和主辦單位的不一樣？</dt><dd>在「比賽報名」拖曳調整後按「存成我的範本」，下次直接用。</dd>
     <dt>個資安全？</dt><dd>資料不會上傳到任何伺服器；在「設定 → 一般」可勾選畫面遮蔽身分證字號。備份檔含學生個資，請妥善保管，勿放在公開雲端。</dd></dl></article>
 
+   <article class="hs" id="h0about"><h2><span class="n">i</span>關於本系統</h2><p class="lead">棒球隊管理與報名系統 V1.6<br>設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作<br>聯絡信箱：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a></p><p>本程式免費提供各校棒球隊使用，歡迎分享給需要的教練與管理老師。<b>本程式免費使用，請勿拿來營利</b>：請勿販售、收費提供，或用於其他營利用途。比賽規定以主辦單位當年公告為準，本系統整理僅供參考。</p></article>
    <article class="hs" id="h10"><h2><span class="n">V</span>版本紀錄</h2><p class="lead">目前版本：<b>V1.6</b>（2026-12-05）。備份檔會記錄是哪一版產生的。</p>
     <ul><li><b>V1.6</b>（2026-12-05）：賽事範本擴充為 1–12 月台灣少棒、青少棒賽事總表；報名表範本選單依地區（北、中、南、東、外島、跨區）分組並標示開賽月份；「賽事範本」頁可依地區篩選；每個賽事加上規定摘要與主辦單位公開規程連結（比賽規定以主辦單位當年公告為主，本系統僅供參考）。</li><li><b>V1.5</b>（2026-12-05）：
      <ul><li>系統分成「球員管理」「比賽報名」兩大區，最上方切換。</li>
@@ -819,7 +822,7 @@ dialog::backdrop{background:#0008}
 </div>
 </section>
 </main>
-<footer class="foot">棒球隊管理與報名系統　<b>V1.6</b>　・　資料只存在本機瀏覽器，請定期備份</footer>
+<footer class="foot">棒球隊管理與報名系統　<b>V1.6</b>　・　資料只存在本機，請定期備份<br><span class="credit">設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作・<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a>・本程式免費使用，請勿拿來營利。</span></footer>
 </div></div>
 
 <dialog id="crop" class="crop"><div class="dh"><h2>大頭照產生器 <span id="cMode" class="school" style="margin:0 6px;font-size:12px;padding:1px 10px"></span><span id="cQ" style="font-weight:500;font-size:14px;opacity:.85"></span></h2><button id="cX">關閉</button></div>

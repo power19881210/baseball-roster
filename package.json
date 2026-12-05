@@ -4,7 +4,7 @@
   "version": "1.6.0",
   "description": "國小棒球隊球員管理與比賽報名系統",
   "main": "main.js",
-  "author": "屏東縣復興國小",
+  "author": "屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作 <yuhungcareu@gmail.com>",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
@@ -20,10 +20,30 @@
     "appId": "tw.baseball.roster",
     "productName": "棒球隊管理與報名系統",
     "artifactName": "BaseballRoster-${version}-${os}-${arch}.${ext}",
-    "files": ["main.js", "app/**/*", "build/icon.png"],
-    "directories": { "output": "dist", "buildResources": "build" },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png"
     },
     "nsis": {
@@ -34,14 +54,27 @@
       "shortcutName": "棒球隊管理與報名系統",
       "artifactName": "BaseballRoster-Setup-${version}.${ext}"
     },
-    "portable": { "artifactName": "BaseballRoster-Portable-${version}.${ext}" },
+    "portable": {
+      "artifactName": "BaseballRoster-Portable-${version}.${ext}"
+    },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
       "category": "public.app-category.education",
       "icon": "build/icon.png",
       "identity": "-",
       "hardenedRuntime": false
     },
-    "dmg": { "title": "棒球隊管理與報名系統 ${version}", "artifactName": "BaseballRoster-${version}-mac.${ext}" }
+    "dmg": {
+      "title": "棒球隊管理與報名系統 ${version}",
+      "artifactName": "BaseballRoster-${version}-mac.${ext}"
+    },
+    "copyright": "設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作・免費使用，請勿拿來營利"
   }
 }
