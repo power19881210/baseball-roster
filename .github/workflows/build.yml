@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
+      - id: ver
+        shell: bash
+        run: echo "v=$(node -p \"require('./package.json').version\")" >> $GITHUB_OUTPUT
       - name: 打包 Windows
         if: runner.os == 'Windows'
         run: npm run dist:win
@@ -31,10 +34,12 @@ jobs:
             dist/*.exe
             dist/*.dmg
           if-no-files-found: error
-      - name: 發布到 Releases（推送 v 開頭標籤時）
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: 發布到 Releases
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: 棒球隊管理與報名系統 V${{ steps.ver.outputs.v }}
+          body: Windows 下載 .exe 安裝檔；Mac 下載 .dmg（Intel 與 M 系列晶片都可用）。第一次開啟的警告處理方式請看 安裝說明.txt。
           files: |
             dist/*.exe
             dist/*.dmg
