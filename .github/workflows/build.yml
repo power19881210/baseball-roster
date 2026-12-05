@@ -40,6 +40,7 @@ jobs:
           tag_name: v${{ steps.ver.outputs.v }}
           name: 棒球隊管理與報名系統 V${{ steps.ver.outputs.v }}
           body: Windows 下載 .exe 安裝檔；Mac 下載 .dmg（Intel 與 M 系列晶片都可用）。第一次開啟的警告處理方式請看 安裝說明.txt。
+          overwrite_files: true
           files: |
             dist/*.exe
             dist/*.dmg
