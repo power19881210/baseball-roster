@@ -788,6 +788,7 @@ dialog::backdrop{background:#0008}
 <section class="view" id="v-data">
   <div class="sgtabs" id="sgTabs"><button data-sgb="gen" aria-pressed="true">一般</button><button data-sgb="year" aria-pressed="false">學年度與分班</button><button data-sgb="grp" aria-pressed="false">編組</button><button data-sgb="staff" aria-pressed="false">領隊・教練・管理</button><button data-sgb="tpl" aria-pressed="false">賽事範本</button><button data-sgb="bak" aria-pressed="false">備份與資料</button></div>
   <div class="dl">
+    <div class="panel" data-sg="gen"><h2>關於本系統</h2><p style="margin:0">棒球隊管理與報名系統 <b>V1.7</b></p><p style="margin:6px 0 0">設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作</p><p class="note" style="margin:6px 0 0">聯絡信箱：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a><br>本程式免費使用，請勿拿來營利。</p></div>
     <div class="panel" data-sg="gen"><h2>個資保護</h2><p style="margin:0">所有資料只存在<b>這台電腦的這個瀏覽器</b>，不會上傳到任何伺服器。換電腦請用左下角的「備份」帶過去。學生身分證字號等資料請妥善保管。</p>
       <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="mask" style="width:auto;min-height:0"> 畫面上遮蔽身分證字號（輸出檔不受影響）</label></div>
     <div class="panel" data-sg="gen"><h2>安裝成桌面程式</h2><p class="note" style="margin-top:0" id="instNote">Win11 用 Edge 或 Chrome、Mac 用 Chrome 或 Safari 打開「網站版」後，可安裝成獨立程式（有自己的圖示和視窗，離線也能用）。</p><div class="acts" style="margin-top:0"><button class="btn pri ic i-dl" id="bInstall" hidden>安裝到這台電腦</button></div><p class="note" style="margin-bottom:0">沒看到按鈕時：Edge／Chrome 按網址列右側的「安裝」圖示；Mac Safari 選「檔案 → 加入 Dock」。</p></div>
@@ -828,7 +829,7 @@ dialog::backdrop{background:#0008}
 </div>
 </section>
 </main>
-<footer class="foot">棒球隊管理與報名系統　<b>V1.7</b>　・　資料只存在本機，請定期備份<br><span class="credit">© 2026 設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作・<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a>・本程式免費使用，請勿拿來營利。</span></footer>
+<footer class="foot">棒球隊管理與報名系統　<b>V1.7</b>　・　資料只存在本機，請定期備份</footer>
 </div></div>
 
 <dialog id="crop" class="crop"><div class="dh"><h2>大頭照產生器 <span id="cMode" class="school" style="margin:0 6px;font-size:12px;padding:1px 10px"></span><span id="cQ" style="font-weight:500;font-size:14px;opacity:.85"></span></h2><button id="cX">關閉</button></div>
