@@ -434,6 +434,11 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
           <button class="btn pri ic i-dl" id="bRoster">下載球員名單 Excel</button>
           <button class="btn ic i-copy" id="bCopy">複製表格（貼到官方 Word/Excel）</button>
         </div>
+        <div class="acts" style="margin-top:6px;align-items:center">
+          <button class="btn ic i-dl" id="bIns">下載保險名冊 Excel</button>
+          <label class="hidebad"><input type="checkbox" id="insStaff">加上隊職員</label>
+          <span class="note">一張表：姓名、身分證字號、出生年月日、緊急聯絡人、關係、電話</span>
+        </div>
       </div>
       <div class="panel" style="margin-top:16px">
         <h2>秩序冊・名單排列</h2>
@@ -700,7 +705,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
 
    <article class="hs" id="h0about"><h2><span class="n">i</span>關於本系統</h2><p class="lead">棒球隊管理與報名系統 V1.6<br>設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作<br>聯絡信箱：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a></p><p>本程式免費提供各校棒球隊使用，歡迎分享給需要的教練與管理老師。<b>本程式免費使用，請勿拿來營利</b>：請勿販售、收費提供，或用於其他營利用途。比賽規定以主辦單位當年公告為準，本系統整理僅供參考。</p></article>
    <article class="hs" id="h10"><h2><span class="n">V</span>版本紀錄</h2><p class="lead">目前版本：<b>V1.6</b>（2026-12-05）。備份檔會記錄是哪一版產生的。</p>
-    <ul><li><b>V1.6</b>（2026-12-05）：賽事範本擴充為 1–12 月台灣少棒、青少棒賽事總表；報名表範本選單依地區（北、中、南、東、外島、跨區）分組並標示開賽月份；「賽事範本」頁可依地區篩選；每個賽事加上規定摘要與主辦單位公開規程連結（比賽規定以主辦單位當年公告為主，本系統僅供參考）。</li><li><b>V1.5</b>（2026-12-05）：
+    <ul><li><b>V1.6</b>（2026-12-06 更新）：新增「下載保險名冊 Excel」（一張表：姓名、身分證字號、出生年月日、緊急聯絡人、關係、電話，可加隊職員）；轉學／禁賽可只填解禁日，每位球員按「禁賽」都會直接跳到設定區。<br>（2026-12-05）：賽事範本擴充為 1–12 月台灣少棒、青少棒賽事總表；報名表範本選單依地區（北、中、南、東、外島、跨區）分組並標示開賽月份；「賽事範本」頁可依地區篩選；每個賽事加上規定摘要與主辦單位公開規程連結（比賽規定以主辦單位當年公告為主，本系統僅供參考）。</li><li><b>V1.5</b>（2026-12-05）：
      <ul><li>系統分成「球員管理」「比賽報名」兩大區，最上方切換。</li>
      <li>球員狀況備註：依日期記錄受傷、情緒行為、出缺勤、課業、家長聯繫，可標記需追蹤、匯出 Excel。</li>
      <li>編組（硬式、軟式或自訂）、球員狀態（在隊、受傷、暫時退隊）。</li>
@@ -1046,11 +1051,11 @@ function xfAuto(x){if(!x||!x.type||!/^\d{4}-\d\d-\d\d$/.test(x.date||''))return 
  if(g>=7)return{date:addY(x.date,2),txt:'國中轉學：新學校學籍需滿二學年才能報名聯賽'};
  if(x.type==='same')return{date:addY(x.date,1),txt:'國小同縣市轉學：新學校學籍需滿一年才能報名聯賽'};
  const g0=g||4,tg=3+g0;return{date:(syOfD(x.date)+(tg-g0)+1911)+'-09-01',txt:`國小跨縣市轉學（轉學時 ${g0} 年級）：國小期間不得報名聯賽，升上 ${tg} 年級（國${'一二三'[tg-7]}）起才可報名`}}
-const xfUntil=p=>p.xf&&p.xf.type?(p.xf.until||(xfAuto(p.xf)||{}).date||''):'';
+const xfUntil=p=>p.xf&&(p.xf.type||p.xf.until)?(p.xf.until||(xfAuto(p.xf)||{}).date||''):'';
 const refD=m=>(m&&(m.d1||m.due))||today();
 const roc=v=>fdate(v,'roc');
 function banOf(p,m){const r=refD(m);
- if(p.xf&&p.xf.type&&(isLeague(m)||p.xf.scope==='all')){const u=xfUntil(p);if(u&&r<u)return'轉學限制至 '+roc(u)}
+ if(p.xf&&(p.xf.type||p.xf.until)&&(isLeague(m)||p.xf.scope==='all')){const u=xfUntil(p);if(u&&r<u)return'轉學限制至 '+roc(u)}
  for(const b of p.bans||[]){if(b.until&&r<b.until&&(!b.kw||(m.title||'').includes(b.kw)||tplOf(m).name.includes(b.kw)))return'禁賽至 '+roc(b.until)}return''}
 const banNow=p=>{const t=today();const u=xfUntil(p);const a=[];if(u&&t<u)a.push({l:(p.xf.scope==='all'?'所有比賽':'學生棒球聯賽')+'轉學限制',u});(p.bans||[]).forEach(b=>{if(b.until&&t<b.until)a.push({l:(b.kw||'所有比賽')+'禁賽',u:b.until})});return a};
 function elig(p,m){if(p.active===false)return'離隊';if(p.status==='hurt')return'受傷';if(p.status==='pause')return'暫時退隊';{const b=banOf(p,m);if(b)return b}const g=+grade(p,m.sy);const gm=(AGE[m.grp]||AGE[LV().def]).g;if(g>GMAX())return'已畢業';if(g&&g>gm)return'超過'+gm+'年級';if(m.cut&&/^\d{4}-/.test(p.birth||'')&&p.birth<m.cut)return'超齡';return''}
@@ -1095,7 +1100,7 @@ function renderBoard(){const A=act().filter(p=>!(+grade(p)>GMAX()));const inn=A.
  $('#hstat').innerHTML=`<div class="tile main big"><b>${inn}</b><span>在隊球員${h||ps?`<em>${h?'受傷 '+h:''}${h&&ps?'・':''}${ps?'暫時退隊 '+ps:''}</em>`:''}</span></div>`}
 const GRP=[['投捕',['P','C']],['內野',['1B','2B','3B','SS','IF']],['外野・其他',['OF','UT']]];
 const dLeft=u=>Math.ceil((new Date(u+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
-function banOpen(p){openP(p);setTimeout(()=>{const h=$('#xfSec');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function banOpen(p){openP(p);const go=()=>{const h=$('#xfSec');if(h)h.scrollIntoView({block:'start'})};requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,150)}
 function renderBan(){const L=S.players.filter(p=>p.active!==false).map(p=>({p,a:banNow(p)})).filter(x=>x.a.length).sort((x,y)=>x.a[0].u.localeCompare(y.a[0].u));
  $('#banBox').innerHTML=L.length?`<details class="panel banp" ${pf==='ban'?'open':''}><summary>🚫 禁賽／轉學限制中 <b>${L.length}</b> 人<small>（點開看解禁日；到期自動恢復可報名）</small></summary><div class="banl">${L.map(({p,a})=>a.map(b=>`<div class="banr"><b>${esc(p.name)}</b><span>${esc(b.l)}</span><span>${esc(roc(b.u))} 解禁<small>（剩 ${dLeft(b.u)} 天）</small></span><button class="btn" data-banset="${p.id}">設定解禁日</button></div>`).join('')).join('')}</div></details>`:''}
 $('#banBox').addEventListener('click',e=>{const b=e.target.closest('[data-banset]');if(b)banOpen(byId(b.dataset.banset))});
@@ -1148,7 +1153,7 @@ function openP(p){$('#dT').textContent=p.name;
  let armed=false;$('#dDel').onclick=e=>{if(!armed){armed=true;e.target.textContent='再按一次確認刪除';return}S.players=S.players.filter(x=>x!==p);S.cur.sel=S.cur.sel.filter(x=>x!==p.id);save();$('#dlg').close();renderAll()};
  if(!$('#dlg').open)$('#dlg').showModal()}
 function xfRender(p){const a=xfAuto(p.xf);const u=xfUntil(p);
- $('#xfOut').innerHTML=!p.xf||!p.xf.type?'<span class="note">沒有轉學紀錄。</span>':!a?'<span class="note">請填轉入日期與轉學時年級，系統會算出解禁日。</span>':a.none?`✅ ${esc(a.txt)}`:`📌 ${esc(a.txt)}<br>自動計算解禁日：<b>${esc(roc(a.date))}</b>${dLeft(u)>0?`（剩 ${dLeft(u)} 天）`:'（已解禁）'}${p.xf.until?`・<b>已手動改為 ${esc(roc(p.xf.until))}</b>`:''}<br><small class="note">實際以當學年規程、報名截止日與學生棒球聯盟審核為準；特殊原因、霸凌或性平事件轉學、球隊解散可函報審核。</small>`;
+ $('#xfOut').innerHTML=(!p.xf||!p.xf.type)&&p.xf&&p.xf.until?`📌 已手動設定解禁日：<b>${esc(roc(p.xf.until))}</b>${dLeft(p.xf.until)>0?`（剩 ${dLeft(p.xf.until)} 天）`:'（已解禁）'}<br><small class="note">要讓系統自動計算，請選轉學類型並填轉入日期、轉學時年級。</small>`:!p.xf||!p.xf.type?'<span class="note">沒有轉學紀錄。可選轉學類型自動計算，或直接填「解禁日」。</span>':!a?'<span class="note">請填轉入日期與轉學時年級，系統會算出解禁日。</span>':a.none?`✅ ${esc(a.txt)}`:`📌 ${esc(a.txt)}<br>自動計算解禁日：<b>${esc(roc(a.date))}</b>${dLeft(u)>0?`（剩 ${dLeft(u)} 天）`:'（已解禁）'}${p.xf.until?`・<b>已手動改為 ${esc(roc(p.xf.until))}</b>`:''}<br><small class="note">實際以當學年規程、報名截止日與學生棒球聯盟審核為準；特殊原因、霸凌或性平事件轉學、球隊解散可函報審核。</small>`;
  const td=today();const T2=TPLV().filter(t=>t.k!=='custom');
  const tl=`<h4 style="font-size:15px;margin:12px 0 4px">今天（${esc(roc(td))}）各賽事能不能報名</h4>`+T2.map(t=>{const m={tpl:t.k,title:t.name,d1:td};const r=banOf(p,m);const rule=XFWHY[t.k];return`<div class="${r?'no':'ok'}">${r?'🚫':'✅'} ${esc(t.name)}<small>：${r?esc(r)+'（'+esc(rule||'禁賽設定')+'）':rule?'可報名（'+esc(rule)+'）':(p.xf&&p.xf.type&&p.xf.scope!=='all'?'可報名（轉學限制只適用聯賽類；仍請看該賽事規程）':'可報名')}</small></div>`}).join('');
  const L=S.matches.filter(m=>mStatus(m).k!=='end');$('#xfM').innerHTML=tl+(L.length?`<h4 style="font-size:15px;margin:12px 0 4px">對照比賽清單（依比賽日期）</h4>`:'')+L.map(m=>{const r=banOf(p,m);return`<div class="${r?'no':'ok'}">${r?'🚫':'✅'} ${esc(m.title||'未命名比賽')}<small>${m.d1?'（'+esc(roc(m.d1))+'）':''}${r?'：'+esc(r):'：可報名'}</small></div>`}).join('')}
@@ -1371,6 +1376,16 @@ const LISTC=m=>[['序',(p,i)=>i+1,4],['背號',p=>m?mno(p,m):'',6],['姓名',p=>
 const wbOut=wb=>XLSX.write(wb,{bookType:'xlsx',type:'array'});
 const fname=s=>String(s||'比賽').replace(/[\\/:*?"<>|&#'()]/g,'').trim();
 $('#bXls').onclick=()=>{const m=S.cur;if(!rosterOf(m).length)return toast('請先選擇球員');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,buildForm(m),'報名表');XLSX.utils.book_append_sheet(wb,buildList(rosterOf(m),m,LISTC(m)),'隊內聯絡名單');saveFile(fname(m.title)+' 報名表.xlsx',wbOut(wb))};
+function emC(p){return(p.contacts||[]).find(c=>/是/.test(c.em||''))||(p.contacts||[])[0]||{}}
+$('#bIns').onclick=()=>{const m=S.cur,L=rosterOf(m);if(!L.length)return toast('請先選擇球員');const df=tplOf(m).date||'roc';
+ const H=['序號','身分','姓名','身分證字號','出生年月日','緊急聯絡人','關係','聯絡電話'];
+ const rows=[[`${S.school||''} 棒球隊　${m.title||'比賽'}　保險名冊`],[`比賽日期：${m.d1?fdate(m.d1,'roc')+(m.d2&&m.d2!==m.d1?' ～ '+fdate(m.d2,'roc'):''):'　　　'}　　共 ${L.length} 名球員`],H];
+ L.forEach((p,i)=>{const c=emC(p);rows.push([i+1,'球員',p.name,p.idno||'',fdate(p.birth,df),c.name||'',c.rel||'',c.phone||p.tel||''])});
+ if($('#insStaff').checked)staffList(m).filter(x=>x.name).forEach(x=>{const r=(S.staff||[]).find(y=>y.name===x.name)||{};rows.push([rows.length-2,x.role,x.name,'','','','',r.tel||''])});
+ const ws=XLSX.utils.aoa_to_sheet(rows);const N=H.length;
+ Object.keys(ws).forEach(k=>{if(k[0]==='!')return;const rr=XLSX.utils.decode_cell(k).r;ws[k].s=rr===0?{font:{name:'標楷體',sz:16,bold:true},alignment:{horizontal:'center'}}:rr===1?{font:{name:'標楷體',sz:11}}:{font:{name:'標楷體',sz:12,bold:rr===2},border:B,alignment:{horizontal:'center',vertical:'center'},fill:rr===2?{fgColor:{rgb:'E3EFE5'}}:undefined}});
+ ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:N-1}},{s:{r:1,c:0},e:{r:1,c:N-1}}];ws['!cols']=[5,8,11,14,13,12,8,14].map(w=>({wch:w}));ws['!rows']=[{hpt:26}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'保險名冊');saveFile(fname(m.title)+' 保險名冊.xlsx',wbOut(wb));toast('已下載保險名冊')};
 $('#bRoster').onclick=()=>{const m=S.cur,L=rosterOf(m);if(!L.length)return toast('請先選擇球員');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,buildList(L,m,LISTC(m).slice(0,8)),'出賽名單');saveFile(fname(m.title)+' 球員名單.xlsx',wbOut(wb))};
 $('#bAll').onclick=()=>{if(!S.players.length)return toast('沒有球員資料');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,buildList(S.players,null,[...LISTC(null),['狀態',p=>p.active===false?'離隊':'在隊',6]]),'球員總表');saveFile('棒球隊球員總表 '+today()+'.xlsx',wbOut(wb))};
 $('#bCopy').onclick=async()=>{const m=S.cur,t=tplOf(m),C=colsOf(t),L=rosterOf(m);const txt=[C.map(c=>COLS[c]).join('\t'),...L.map((p,i)=>C.map(c=>cellVal(c,p,i,m,t)).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);toast('已複製，可直接貼到官方報名表（Word 表格或 Excel）')}catch(e){toast('瀏覽器不允許複製，請改用下載 Excel')}};
