@@ -446,7 +446,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
         <div class="acts" style="margin-top:6px;align-items:center">
           <button class="btn ic i-dl" id="bEnroll">下載在學證明 Word</button>
           <select id="enMode" style="width:auto" aria-label="在學證明格式"><option value="ptc">縣運版（屏東縣格式，每頁 20 人）</option><option value="list">團體名冊（表格）</option><option value="tn">臺南市版（照片，每頁 10 人）</option><option value="photo">團體照片格式（每頁 8 人）</option><option value="one">個人（一人一張）</option></select>
-          <label class="hidebad"><input type="checkbox" id="enId" checked>含身分證字號</label>
+          <input id="enTitle" style="flex:1 1 260px;width:auto" aria-label="在學證明標題" placeholder="標題（留空用預設）"><label class="hidebad"><input type="checkbox" id="enId" checked>含身分證字號</label>
           <select id="enSign" style="width:auto" aria-label="核章方式"><option value="three">核章：承辦人、主任、校長</option><option value="pri">核章：只蓋校長章</option><option value="none">不放核章欄</option></select>
           <label class="hidebad"><input type="checkbox" id="enDig">數位版（套用設定裡的數位印章）</label>
           <span class="note">學校關防蓋在標題上；勾「數位版」會直接放入印章圖</span>
@@ -1209,7 +1209,7 @@ function stDefaults(m){const t={staff:rolesOf(m)};const used=new Set();m.staff=m
 
 function ruleHtml(t){return`${t.rule?`<div><b>規定摘要</b>：${esc(t.rule)}</div>`:''}${t.src?`<div><a href="${esc(encodeURI(decodeURI(t.src)))}" target="_blank" rel="noopener noreferrer">查看主辦單位公開規程（歷年版本）</a></div>`:''}<div class="tdis">⚠ ${RULEDIS}</div>`}
 function renderTplInfo(t){const el=$('#mTplInfo');if(!el||!t)return;const r=regOf(t);el.innerHTML=`<div class="tmeta">${r!=='gen'&&r!=='cty'?`<span class="tag">${esc(t.reg||'地區待核')}</span><span class="tag">${esc(monTxt(t))}</span>`:''}<span>${esc(t.org||'')}</span></div><div>${esc(t.note||'')}</div>${ruleHtml(t)}`}
-function renderMatchForm(){const m=S.cur,t=tplOf(m);{const em=document.getElementById('enMode');if(em&&em.dataset.user!=='1')em.value=/臺南|台南/.test(t.name||'')?'tn':(t.cty||/^(ptcounty|jhCounty)$/.test(t.k)||/縣運|運動會/.test(t.name||''))?'ptc':'list'}const ty=todaySY();
+function renderMatchForm(){const m=S.cur,t=tplOf(m);{if(typeof enPh==='function')setTimeout(enPh);const em=document.getElementById('enMode');if(em&&em.dataset.user!=='1')em.value=/臺南|台南/.test(t.name||'')?'tn':(t.cty||/^(ptcounty|jhCounty)$/.test(t.k)||/縣運|運動會/.test(t.name||''))?'ptc':'list'}const ty=todaySY();
  $('#mSY').innerHTML=Array.from({length:6},(_,i)=>ty-2+i).map(y=>`<option value="${y}" ${y===m.sy?'selected':''}>${y} 學年${y===ty?'（今年）':''}</option>`).join('');
  $('#mGrp').innerHTML=Object.entries(AGE).map(([k,g])=>`<option value="${k}" ${k===m.grp?'selected':''}>${g.l}</option>`).join('');
  const d=new Date();$('#todayLn').textContent=`今天：民國 ${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（${ty} 學年度）・資格依 ${m.sy} 學年度計算：${m.cut?fdate(m.cut,'roc')+' 以後出生、':''}${(AGE[m.grp]||AGE[LV().def]).g} 年級以下`;$('#mXf').checked=!!m.xfAll;$('#mXf').disabled=LEAGUE.includes(m.tpl);if(LEAGUE.includes(m.tpl))$('#mXf').checked=true;$('#mTpl').value=m.tpl;renderTplInfo(t);Object.entries(MF).forEach(([id,k])=>$('#'+id).value=m[k]||'');$('#mFax').value=m.fax||'';$('#mAddr').value=m.addr||'';
@@ -1423,7 +1423,10 @@ $('#bIns').onclick=()=>{const m=S.cur,L=rosterOf(m);if(!L.length)return toast('�
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'保險名冊');saveFile(fname(m.title)+' 保險名冊.xlsx',wbOut(wb));toast('已下載保險名冊')};
 function clsTxt(p){const g=grade(p),m=String(p.cls||'').match(/^\d(\d{2})$/);return g&&m?`${g} 年 ${+m[1]} 班`:(g?g+' 年級 '+(p.cls||''):(p.cls||''))}
 const rocLong=()=>{const d=new Date();return`中華民國 ${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`};
-$('#enMode').addEventListener('change',()=>{$('#enMode').dataset.user='1'});
+$('#enMode').addEventListener('change',()=>{$('#enMode').dataset.user='1';enPh()});
+function enDef(mode,m){const yr=(m.d1?+String(m.d1).slice(0,4):new Date().getFullYear())-1911;return mode==='ptc'?`${yr}年縣運暨公教運動會各單項運動選手(在學證明書)`:mode==='tn'?`「${m.title||'○○比賽'}」在學證明書`:'在學證明書'}
+function enPh(){const t=$('#enTitle');if(!t)return;t.placeholder='標題（留空用預設：'+enDef($('#enMode').value,S.cur)+'）';t.value=S.cur.enTitle||''}
+$('#enTitle').addEventListener('input',e=>{S.cur.enTitle=e.target.value;save()});
 $('#bEnroll').onclick=()=>{if(typeof PizZip==='undefined')return toast('Word 元件載入失敗，請重新整理');const m=S.cur,L=rosterOf(m);if(!L.length)return toast('請先選擇球員');
  const mode=$('#enMode').value,useId=$('#enId').checked,sch=S.school||'○○學校',ev=m.title||'○○比賽',imgs=[];
  const PW=11906,PH=16838,MG=mode==='ptc'||mode==='tn'?720:mode==='list'?850:1000,W=PW-MG*2,W2=W;
@@ -1443,7 +1446,7 @@ $('#bEnroll').onclick=()=>{if(typeof PizZip==='undefined')return toast('Word 元
   const t=`<w:tbl><w:tblPr><w:tblW w:w="${cw*roles.length}" w:type="dxa"/><w:jc w:val="${roles.length===1?'right':'center'}"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${g.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${tr(roles.map((r,i)=>tc(g[i],T(r[1],24,1,1))).join(''),480)+tr(roles.map((r,i)=>{const st=stamp(r[0],1100);return tc(g[i],st?wp(st,1,0):'')}).join(''),1300)}</w:tbl>`;
   return wp('',0,120)+t+wp(wr(rocLong(),26),1,0)};
  const signLine=()=>roles.length?wp(roles.map(r=>wr(r[1].replace(/　/g,'')+'：',28)+(stamp(r[0],900)||wr('　　　　　　　　',28))+wr('　　',28)).join(''),0,300):'';
- const head=(sub,pb,ttl)=>`<w:p><w:pPr>${pb?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr>${sealOver()}${wr(sch,32,1)}</w:p>`+wp(wr(ttl||'在學證明書',40,1),1,80)+(sub?wp(wr(sub,24),1,160):'');
+ const head=(sub,pb,ttl)=>`<w:p><w:pPr>${pb?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr>${sealOver()}${wr(sch,32,1)}</w:p>`+wp(wr(ttl||m.enTitle||'在學證明書',40,1),1,80)+(sub?wp(wr(sub,24),1,160):'');
  let body='';
  if(mode==='list'){
   const cols=[['序號',0.08],['姓名',0.17],['性別',0.08],['出生年月日',0.19],...(useId?[['身分證字號',0.2]]:[]),['年級班級',0.16],['備註',0.12]];const sum=cols.reduce((a,c)=>a+c[1],0),g=cols.map(c=>Math.floor(W*c[1]/sum));
@@ -1465,7 +1468,7 @@ $('#bEnroll').onclick=()=>{if(typeof PizZip==='undefined')return toast('Word 元
      +tr(row.map(p=>tcP(cw,TX(p?'生日：'+fdate(p.birth,'roc'):'生日：　 .　 .'))).join(''),400)
      +tr(row.map(p=>tcP(cw,TX(p?clsP(p):'　 年　 班'))).join(''),400)
      +tr(row.map(p=>tcP(cw,phC(p),1)).join(''),phH+160,1)}
-   body+=`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="80"/></w:pPr>${sealOver()}${wr(`${yr}年縣運暨公教運動會各單項運動選手(在學證明書)`,36,1)}</w:p>`
+   body+=`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="80"/></w:pPr>${sealOver()}${wr(m.enTitle||enDef('ptc',m),36,1)}</w:p>`
     +wp(wr(`比賽項目：棒球　　組別：${grp}　　單位名稱：${sch}`+(L.length>20?`　　（第 ${k/20+1} 頁，共 ${Math.ceil(L.length/20)} 頁）`:''),24),0,60)
     +tblP(rows)+wp('',0,60)+wp(wr('註：因必須負擔文書法等行政責任，請各校行政人員切勿虛報。',28),0,360)
     +signLine()
@@ -1477,7 +1480,7 @@ $('#bEnroll').onclick=()=>{if(typeof PizZip==='undefined')return toast('Word 元
     lines.forEach((ln,j)=>{rows+=tr(pr.map(p=>(j===0?tc(pw,p?photo(p,pw-200,ph-200):'',1,'s'):tc(pw,'',1,'c'))+tc(lw,T(ln[0],22,1,1))+tc(vw,T(p?ln[1](p):'',22))).join(''),Math.round(ph/lines.length),1)})}
    const pg=L.length>per?`（第 ${k/per+1} 頁，共 ${Math.ceil(L.length/per)} 頁）`:'';const g6=[pw,lw,vw,pw,lw,vw];
    const info=tn?tbl([lw,pw+vw-lw,lw,vw,lw,pw],tr(tc(lw,T('學校名稱',22,1,1))+tc(pw+vw-lw,T(sch,22))+tc(lw,T('聯絡人',22,1,1))+tc(vw,T(m.con||'',22))+tc(lw,T('聯絡電話',22,1,1))+tc(pw,T(m.tel||'',22)),460))+wp('',0,60):'';
-   body+=(tn?`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>${sealOver()}${wr('「'+ev+'」在學證明書',34,1)}</w:p>`+(pg?wp(wr(pg,22),1,60):''):head('參加：'+ev+(pg?'　'+pg:''),k>0))+info+tbl(g6,rows)+wp('',0,80)
+   body+=(tn?`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>${sealOver()}${wr(m.enTitle||enDef('tn',m),34,1)}</w:p>`+(pg?wp(wr(pg,22),1,60):''):head('參加：'+ev+(pg?'　'+pg:''),k>0))+info+tbl(g6,rows)+wp('',0,80)
     +(tn?wp(wr('※在學證明書正本請自行留存，並於比賽期間攜帶以利查核。',22),0,40):'')+wp(wr('經查上列學生，確為本校在籍在學學生屬實，並符合參賽資格規定，特此證明。',26),0,0)+sign()}
  }else{
   L.forEach((p,n)=>{const lw=2000,pw=2600,vw=W-lw-pw;const rows=[['姓　　名',p.name],['性　　別',sexOf(p.idno)||''],['出生年月日',fdate(p.birth,'roc')],...(useId?[['身分證字號',p.idno||'']]:[]),['就讀年級',clsTxt(p)],['證明用途','參加「'+ev+'」']];
