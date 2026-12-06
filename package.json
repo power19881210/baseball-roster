@@ -1,7 +1,7 @@
 {
   "name": "baseball-roster",
   "productName": "棒球隊管理與報名系統",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "國小棒球隊球員管理與比賽報名系統",
   "main": "main.js",
   "author": "屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作 <yuhungcareu@gmail.com>",
