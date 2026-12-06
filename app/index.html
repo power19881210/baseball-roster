@@ -1451,14 +1451,23 @@ $('#bEnroll').onclick=()=>{if(typeof PizZip==='undefined')return toast('Word 元
   L.forEach((p,n)=>{const v=[String(n+1),p.name,sexOf(p.idno)||'',fdate(p.birth,'roc'),...(useId?[p.idno||'']:[]),clsTxt(p),''];rows+=tr(v.map((x,i)=>tc(g[i],T(x,L.length>16?22:24))).join(''),L.length>16?360:440)});
   body=head('參加：'+ev)+tbl(g,rows)+wp('',0,120)+wp(wr(`經查上列學生共 ${L.length} 名，確為本校在籍在學學生屬實，並符合參賽資格規定，特此證明。`,26),0,0)+sign();
  }else if(mode==='ptc'){
-  const N=5,cw=Math.floor(W2/N),phH=1560,phW=Math.round(phH*3/4);const yr=(m.d1?+String(m.d1).slice(0,4):new Date().getFullYear())-1911;
-  const grp=m.group||(LV().n+'組');const cell=p=>p?wp(wr('姓名：'+p.name,22),0,0)+wp(wr('生日：'+fdate(p.birth,'roc'),22),0,0)+wp(wr(clsTxt(p),22),0,20)+(p.photo?(imgs.push(p.photo),wp(pic(imgs.length-1,Math.round(phW/1440*914400),Math.round(phH/1440*914400)),1,0)):wp(wr('（請貼大頭照）',18,0,'888888'),1,0)):'';
-  const tcP=(w,inner)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${BD}<w:tcMar><w:top w:w="40" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar></w:tcPr>${inner||wp('',0,0)}</w:tc>`;
+  const N=5,cw=Math.floor(W2/N),phH=1650,phW=Math.round(phH*3/4);const yr=(m.d1?+String(m.d1).slice(0,4):new Date().getFullYear())-1911;
+  const grp=m.group||(LV().n+'組');const SZ=24;
+  const tcP=(w,inner,vc)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${vc?'<w:vAlign w:val="center"/>':''}<w:tcMar><w:top w:w="20" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar></w:tcPr>${inner||wp('',0,0)}</w:tc>`;
+  const TX=t=>wp(wr(t,SZ),0,0);
+  const phC=p=>p?(p.photo?(imgs.push(p.photo),wp(pic(imgs.length-1,Math.round(phW/1440*914400),Math.round(phH/1440*914400)),1,0)):wp(wr('請貼大頭照',20,0,'888888'),1,0)):'';
+  const clsP=p=>{if(!p)return'';const g=grade(p),mm=String(p.cls||'').match(/^\d(\d{2})$/);return g&&mm?`${g} 年 ${+mm[1]} 班`:clsTxt(p)};
+  const TB=`<w:tblBorders><w:top w:val="double" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="double" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="double" w:sz="4" w:space="0" w:color="000000"/><w:right w:val="double" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders>`;
+  const tblP=(rows)=>`<w:tbl><w:tblPr><w:tblW w:w="${cw*N}" w:type="dxa"/><w:jc w:val="center"/>${TB}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${Array(N).fill(`<w:gridCol w:w="${cw}"/>`).join('')}</w:tblGrid>${rows}</w:tbl>`;
   for(let k=0;k<L.length;k+=20){const g=L.slice(k,k+20);let rows='';
-   for(let r=0;r<g.length;r+=N){const row=[];for(let c=0;c<N;c++)row.push(g[r+c]);rows+=tr(row.map(p=>tcP(cw,cell(p))).join(''),3000)}
+   for(let r=0;r<20;r+=N){const row=[];for(let c=0;c<N;c++)row.push(g[r+c]);if(r>=g.length&&k>0)break;
+    rows+=tr(row.map(p=>tcP(cw,TX(p?'姓名：'+p.name:'姓名：'))).join(''),400)
+     +tr(row.map(p=>tcP(cw,TX(p?'生日：'+fdate(p.birth,'roc'):'生日：　 .　 .'))).join(''),400)
+     +tr(row.map(p=>tcP(cw,TX(p?clsP(p):'　 年　 班'))).join(''),400)
+     +tr(row.map(p=>tcP(cw,phC(p),1)).join(''),phH+160,1)}
    body+=`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="80"/></w:pPr>${sealOver()}${wr(`${yr}年縣運暨公教運動會各單項運動選手(在學證明書)`,36,1)}</w:p>`
     +wp(wr(`比賽項目：棒球　　組別：${grp}　　單位名稱：${sch}`+(L.length>20?`　　（第 ${k/20+1} 頁，共 ${Math.ceil(L.length/20)} 頁）`:''),24),0,60)
-    +tbl(Array(N).fill(cw),rows)+wp('',0,60)+wp(wr('註：因必須負擔文書法等行政責任，請各校行政人員切勿虛報。',28),0,360)
+    +tblP(rows)+wp('',0,60)+wp(wr('註：因必須負擔文書法等行政責任，請各校行政人員切勿虛報。',28),0,360)
     +signLine()
     +wp(wr('中　　華　　民　　國　　　　　　年　　　　　　月　　　　　　日',28),1,0)}
  }else if(mode==='photo'||mode==='tn'){const tn=mode==='tn',per=tn?10:8;
