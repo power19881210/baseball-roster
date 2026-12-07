@@ -301,6 +301,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
 .seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.seal{border:1px dashed var(--line);border-radius:12px;padding:8px;text-align:center;font-size:14px;background:#fafcf9}.seal .im{height:96px;display:grid;place-items:center;margin:6px 0;background:repeating-conic-gradient(#f2f2f2 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:8px}.seal img{max-width:100%;max-height:92px}.seal .acts{justify-content:center;margin:0;gap:4px}.seal .btn{min-height:32px;padding:2px 10px;font-size:13px}
 .mtabs{position:sticky;top:64px;z-index:5;overflow-x:auto;flex-wrap:nowrap}.mtabs button{white-space:nowrap}.mtabs .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--grass2);color:var(--grass);font-size:12px;margin-right:6px}.mtabs button[aria-pressed=true] .n{background:#fff}
 .mpane{display:none}.mpane.on{display:block}.mpane>.panel{margin-top:0}.mnext{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.dormck{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap}.dormck input{width:18px;height:18px;min-height:0;accent-color:var(--grass)}.stb{display:flex;flex-wrap:wrap;align-items:center}
 .stlist{display:grid;gap:8px;margin-top:8px}.strow{display:grid;grid-template-columns:64px minmax(110px,1.3fr) minmax(110px,1fr) 80px minmax(120px,1fr) auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
 .strow .sph{width:56px;height:74px}.strow input,.strow select{width:100%}
 .strow .def{font-size:13px;display:flex;gap:4px;align-items:center;white-space:nowrap}
@@ -716,7 +717,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
     <dt>個資安全？</dt><dd>資料不會上傳到任何伺服器；在「設定 → 一般」可勾選畫面遮蔽身分證字號。備份檔含學生個資，請妥善保管，勿放在公開雲端。</dd></dl></article>
 
    <article class="hs" id="h10"><h2><span class="n">V</span>版本紀錄</h2><p class="lead">目前版本：<b>V1.8</b>（2026-12-06）。備份檔會記錄是哪一版產生的。</p>
-    <ul><li><b>V1.8</b>（2026-12-07 更新）：匯入 Excel 會讀「衣服尺寸」（也認得尺寸、尺碼、球衣）與「備註」欄，重新匯入會更新尺寸；「球員名單」新增「下載匯入範本」，範本含衣服尺寸、投打、身高體重與家長聯絡人欄位和填寫說明。<br>（2026-12-06）：「比賽與報名」改成 6 個分頁（賽事資料、選球員・背號守位、隊職員、報名表、秩序冊、保險・在學證明），每頁有「下一步」；在學證明可選核章方式（承辦人・主任・校長／只蓋校長章／不放），並有「數位版」：在「設定 → 一般 → 數位印章」上傳學校關防、校長章、主任章、承辦人章（白底自動去除），學校關防會直接壓在標題上；在學證明新增「臺南市版（照片，每頁 10 人）」；核章欄改為承辦人、主任、校長，學校關防直接蓋在標題上；並新增「縣運版（屏東縣格式）」：每頁 5×4 共 20 人，含姓名、生日、年班與大頭照，標題「○年縣運暨公教運動會各單項運動選手(在學證明書)」，下方有承辦人、主任、校長與日期；選縣市運動會範本時自動選這個格式。</li>
+    <ul><li><b>V1.8</b>（2026-12-07 更新）：球員卡新增「住宿生」勾選，球員名單可篩選住宿生，比賽選球員可一鍵「+ 住宿生」；匯入 Excel 會讀「衣服尺寸」（也認得尺寸、尺碼、球衣）與「備註」欄，重新匯入會更新尺寸；「球員名單」新增「下載匯入範本」，範本含衣服尺寸、投打、身高體重與家長聯絡人欄位和填寫說明。<br>（2026-12-06）：「比賽與報名」改成 6 個分頁（賽事資料、選球員・背號守位、隊職員、報名表、秩序冊、保險・在學證明），每頁有「下一步」；在學證明可選核章方式（承辦人・主任・校長／只蓋校長章／不放），並有「數位版」：在「設定 → 一般 → 數位印章」上傳學校關防、校長章、主任章、承辦人章（白底自動去除），學校關防會直接壓在標題上；在學證明新增「臺南市版（照片，每頁 10 人）」；核章欄改為承辦人、主任、校長，學校關防直接蓋在標題上；並新增「縣運版（屏東縣格式）」：每頁 5×4 共 20 人，含姓名、生日、年班與大頭照，標題「○年縣運暨公教運動會各單項運動選手(在學證明書)」，下方有承辦人、主任、校長與日期；選縣市運動會範本時自動選這個格式。</li>
     <li><b>V1.7</b>（2026-12-06）：新增「下載在學證明 Word」三種格式：團體名冊（表格）、團體照片格式（每頁 8 人）、個人一人一張，可選是否含身分證字號，下方有承辦人、主任、校長核章欄，學校關防直接蓋在標題上。隊職員一般盃賽預設為領隊、總教練、教練 2 名、管理 1 名；每場比賽可用「＋教練、＋管理、＋副領隊、＋防護員」增加職位，或按 ✕ 移除，也能恢復範本預設；隊職員區顯示該賽事規程的職員名額（學生棒球聯賽、中華棒協、世界少棒聯盟）。</li>
     <li><b>V1.6</b>（2026-12-06 更新）：新增「下載保險名冊 Excel」（一張表：姓名、身分證字號、出生年月日、緊急聯絡人、關係、電話，可加隊職員）；轉學／禁賽可只填解禁日，每位球員按「禁賽」都會直接跳到設定區。<br>（2026-12-05）：賽事範本擴充為 1–12 月台灣少棒、青少棒賽事總表；報名表範本選單依地區（北、中、南、東、外島、跨區）分組並標示開賽月份；「賽事範本」頁可依地區篩選；每個賽事加上規定摘要與主辦單位公開規程連結（比賽規定以主辦單位當年公告為主，本系統僅供參考）。</li><li><b>V1.5</b>（2026-12-05）：
      <ul><li>系統分成「球員管理」「比賽報名」兩大區，最上方切換。</li>
@@ -1108,12 +1109,12 @@ function importRows(rows){
  return [n,u];
 }
 $('#fImp').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null});const yy=file.name.match(/(1\d\d)\s*學年/);if(yy)S.dataYear=+yy[1];const r=importRows(rows);if(r===-1)toast('找不到「姓名」欄，請確認第一列是標題列');else{sortP();save();renderAll();toast(`匯入完成：新增 ${r[0]} 人、更新 ${r[1]} 人`)}}catch(err){toast('讀取失敗：'+err.message)}e.target.value=''};
-function impTpl(){const H=['球員姓名','球員班級','身分證字號','出生年月日','英文姓名','血型','投打','身高','體重','衣服尺寸','戶籍地址','通訊地址','家用電話','稱謂1','家長姓名1','職業1','聯絡電話1','緊急聯絡人1','稱謂2','家長姓名2','職業2','聯絡電話2','緊急聯絡人2','備註'];
- const ex=[['王小明（範例，請刪除）','501','A123456789','2015/10/05','Wang Xiao-Ming','O','右投右打','138','32','M','屏東縣○○鄉○○村○○路1號','同戶籍地址','08-1234567','父親','王大明','農','0912-345678','是','母親','陳美麗','家管','0987-654321','否','對花生過敏'],
-  ['李大華（範例，請刪除）','402','B223456789','2016/03/21','','A','左投左打','130','28','S','','','','祖母','李阿嬤','','0911-222333','是','','','','','','']];
+function impTpl(){const H=['球員姓名','球員班級','身分證字號','出生年月日','英文姓名','血型','投打','身高','體重','衣服尺寸','是否住宿','戶籍地址','通訊地址','家用電話','稱謂1','家長姓名1','職業1','聯絡電話1','緊急聯絡人1','稱謂2','家長姓名2','職業2','聯絡電話2','緊急聯絡人2','備註'];
+ const ex=[['王小明（範例，請刪除）','501','A123456789','2015/10/05','Wang Xiao-Ming','O','右投右打','138','32','M','是','屏東縣○○鄉○○村○○路1號','同戶籍地址','08-1234567','父親','王大明','農','0912-345678','是','母親','陳美麗','家管','0987-654321','否','對花生過敏'],
+  ['李大華（範例，請刪除）','402','B223456789','2016/03/21','','A','左投左打','130','28','S','否','','','','祖母','李阿嬤','','0911-222333','是','','','','','','']];
  const ws=XLSX.utils.aoa_to_sheet([H,...ex]);ws['!cols']=H.map(h=>({wch:Math.max(8,h.length*2+2)}));ws['!cols'][0]={wch:22};ws['!cols'][10]={wch:26};
  H.forEach((h,i)=>{const c=XLSX.utils.encode_cell({r:0,c:i});ws[c].s={font:{bold:true,name:'微軟正黑體'},fill:{fgColor:{rgb:i<10?'D9EAD3':i<13?'FFF2CC':i<23?'DDEBF7':'EDEDED'}},alignment:{horizontal:'center'},border:B}});
- const note=XLSX.utils.aoa_to_sheet([['欄位','填寫說明'],['球員姓名','必填。用姓名或身分證字號比對，已存在的球員會更新資料，不會重複新增。'],['球員班級','三碼數字，例：501 = 5 年 1 班（國中可寫 701 或 101）。'],['出生年月日','西元 2015/10/05 或民國 104/10/05 都可以。'],['投打','右投右打、右投左打、左投左打、左投右打。'],['衣服尺寸','XS、S、M、L、XL、2L、3L、4L、5L；匯入後會更新球員的衣服尺寸。'],['稱謂／家長姓名／職業／聯絡電話／緊急聯絡人','可填多組（1、2、3…），緊急聯絡人填「是」的會用在保險名冊。'],['備註','例：過敏、病史等需要注意的事項。'],['其他','標題列（第一列）不要改名；不用的欄位可以留空或整欄刪除；請刪除兩列範例後再匯入。']]);
+ const note=XLSX.utils.aoa_to_sheet([['欄位','填寫說明'],['球員姓名','必填。用姓名或身分證字號比對，已存在的球員會更新資料，不會重複新增。'],['球員班級','三碼數字，例：501 = 5 年 1 班（國中可寫 701 或 101）。'],['出生年月日','西元 2015/10/05 或民國 104/10/05 都可以。'],['投打','右投右打、右投左打、左投左打、左投右打。'],['衣服尺寸','XS、S、M、L、XL、2L、3L、4L、5L；匯入後會更新球員的衣服尺寸。'],['稱謂／家長姓名／職業／聯絡電話／緊急聯絡人','可填多組（1、2、3…），緊急聯絡人填「是」的會用在保險名冊。'],['是否住宿','住宿生填「是」，其他填「否」或留空；匯入後球員卡會勾「住宿生」。'],['備註','例：過敏、病史等需要注意的事項。'],['其他','標題列（第一列）不要改名；不用的欄位可以留空或整欄刪除；請刪除兩列範例後再匯入。']]);
  note['!cols']=[{wch:30},{wch:70}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'球員名單');XLSX.utils.book_append_sheet(wb,note,'填寫說明');
  saveFile('球員匯入範本.xlsx',new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})));toast('已下載匯入範本')}
 ['#bImpTpl','#bImpTpl2'].forEach(q=>{const b=document.querySelector(q);if(b)b.onclick=impTpl});
@@ -1121,12 +1122,12 @@ const sortP=()=>S.players.sort((a,b)=>String(a.cls).localeCompare(String(b.cls))
 
 /* ---------- players view ---------- */
 let pf='all';
-function renderPF(){const g=[...new Set(S.players.map(p=>grade(p)).filter(Boolean))].sort();const opts=[['all','全部'],['in','在隊'],['hurt','受傷'],['pause','暫時退隊'],['ban','禁賽／轉學限制'],['clstodo','待填新班級'],['nophoto','缺大頭照'],...g.map(x=>['g'+x,+x>GMAX()?'已畢業':x+'年級']),['off','離隊']];const keep=pf;$('#pf').innerHTML=opts.map(([k,l])=>{pf=k;const n=S.players.filter(pfilter).length;pf=keep;return`<button class="chip" data-f="${k}" aria-pressed="${pf===k}">${l}<span class="c">${n}</span></button>`}).join('')}
+function renderPF(){const g=[...new Set(S.players.map(p=>grade(p)).filter(Boolean))].sort();const opts=[['all','全部'],['in','在隊'],['hurt','受傷'],['pause','暫時退隊'],['ban','禁賽／轉學限制'],['dorm','住宿生'],['clstodo','待填新班級'],['nophoto','缺大頭照'],...g.map(x=>['g'+x,+x>GMAX()?'已畢業':x+'年級']),['off','離隊']];const keep=pf;$('#pf').innerHTML=opts.map(([k,l])=>{pf=k;const n=S.players.filter(pfilter).length;pf=keep;return`<button class="chip" data-f="${k}" aria-pressed="${pf===k}">${l}<span class="c">${n}</span></button>`}).join('')}
 const mno=(p,m)=>{m=m||S.cur;const o=(m&&m.over||{})[p.id];return o&&o.no!=null?o.no:''};
 const posOf=(p,m)=>{m=m||S.cur;const o=(m.over||{})[p.id];return(o&&o.pos)||[]};
 const isIF=p=>(p.pos||[]).some(x=>['1B','2B','3B','SS','IF'].includes(x));
 const isOF=p=>(p.pos||[]).includes('OF');
-function pfilter(p){if(pf==='off')return p.active===false;if(pf!=='all'&&p.active===false)return false;if(pf==='P'||pf==='C')return(p.pos||[]).includes(pf);if(pf==='IF')return isIF(p);if(pf==='OF')return isOF(p);if(pf==='none')return!(p.pos||[]).length;if(pf==='nophoto')return!p.photo;if(pf==='clstodo')return!!p.clsTodo;if(pf==='ban')return banNow(p).length>0;if(pf==='in')return!p.status||p.status==='in';if(pf==='hurt')return p.status==='hurt';if(pf==='pause')return p.status==='pause';if(pf==='nono')return!p.no;if(pf[0]==='g')return grade(p)===pf.slice(1);return true}
+function pfilter(p){if(pf==='off')return p.active===false;if(pf!=='all'&&p.active===false)return false;if(pf==='P'||pf==='C')return(p.pos||[]).includes(pf);if(pf==='IF')return isIF(p);if(pf==='OF')return isOF(p);if(pf==='none')return!(p.pos||[]).length;if(pf==='nophoto')return!p.photo;if(pf==='clstodo')return!!p.clsTodo;if(pf==='dorm')return isDorm(p);if(pf==='ban')return banNow(p).length>0;if(pf==='in')return!p.status||p.status==='in';if(pf==='hurt')return p.status==='hurt';if(pf==='pause')return p.status==='pause';if(pf==='nono')return!p.no;if(pf[0]==='g')return grade(p)===pf.slice(1);return true}
 function renderBoard(){const A=act().filter(p=>!(+grade(p)>GMAX()));const inn=A.filter(p=>!p.status||p.status==='in').length,h=A.filter(p=>p.status==='hurt').length,ps=A.filter(p=>p.status==='pause').length;
  $('#hstat').innerHTML=`<div class="tile main big"><b>${inn}</b><span>在隊球員${h||ps?`<em>${h?'受傷 '+h:''}${h&&ps?'・':''}${ps?'暫時退隊 '+ps:''}</em>`:''}</span></div>`}
 const GRP=[['投捕',['P','C']],['內野',['1B','2B','3B','SS','IF']],['外野・其他',['OF','UT']]];
@@ -1145,7 +1146,7 @@ function renderPlayers(){renderBan();
  <div><div class="nm">${esc(p.name)}</div><div class="meta"><span>${esc(p.cls)}${grade(p)?`→ ${viewSY()}學年 ${+grade(p)>GMAX()?'':grade(p)+'年級'}`:''}</span><span>${bad?'':esc(fdate(p.birth,'roc'))}</span>${bad?`<span class="tag w">生日待確認</span>`:''}${p.clsTodo?'<span class="tag w">新班級待填</span>':''}${banNow(p).map(b=>`<span class="tag w" title="${esc(b.l)}">🚫 ${esc(b.l.replace('學生棒球聯賽','聯賽'))}・${esc(roc(b.u))} 解禁</span>`).join('')}${(()=>{const r=elig(p,S.cur);return r&&r!=='離隊'?`<span class="tag w">${r}</span>`:''})()}${tr?`<span class="tag">${esc(tr)}</span>`:''}${p.active===false?'<span class="tag w">離隊</span>':''}</div></div>
  <div style="display:grid;gap:4px"><button class="more" data-open>詳細</button><button class="more" data-ban>禁賽${banNow(p).length?'<span class="nbadge" style="background:#b3261e">!</span>':''}</button><button class="more" data-note>狀況${(()=>{const n=S.notes.filter(x=>x.pid===p.id&&x.fu==='todo').length;return n?`<span class="nbadge">${n}</span>`:''})()}</button></div></div>
  ${S.groups.length?`<div class="gtg">${S.groups.map(g=>`<button data-gt="${g.id}" class="${(p.groups||[]).includes(g.id)?'on':''}" aria-pressed="${(p.groups||[]).includes(g.id)}">${esc(g.name)}</button>`).join('')}</div>`:''}
- <div class="stb">${[['in','在隊'],['hurt','受傷'],['pause','暫時退隊']].map(([k,l])=>`<button data-st="${k}" class="${(p.status||'in')===k?'on '+k:''}" aria-pressed="${(p.status||'in')===k}">${l}</button>`).join('')}</div>
+ <div class="stb">${[['in','在隊'],['hurt','受傷'],['pause','暫時退隊']].map(([k,l])=>`<button data-st="${k}" class="${(p.status||'in')===k?'on '+k:''}" aria-pressed="${(p.status||'in')===k}">${l}</button>`).join('')}<label class="dormck" title="住宿生"><input type="checkbox" data-dorm ${isDorm(p)?'checked':''}>住宿生</label></div>
  <div class="ext"><label>投打<select data-k="bt"><option value="">—</option>${Object.keys(BT).map(k=>`<option value="${k}" ${p.bt===k?'selected':''}>${BT[k][0]}</option>`).join('')}</select></label><label>身高<input data-k="h" value="${esc(p.h)}" inputmode="decimal" placeholder="cm"></label><label>體重<input data-k="w" value="${esc(p.w)}" inputmode="decimal" placeholder="kg"></label><label>尺寸<input data-k="size" value="${esc(p.size)}" placeholder="M"></label></div>
  </article>`}).join('')}</div>`;
 }
@@ -1153,7 +1154,7 @@ $('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(b){pf=b.dataset.f;r
 $('#q').oninput=renderPlayers;
 const byId=id=>S.players.find(p=>p.id===id);
 $('#plist').addEventListener('click',e=>{const tr=e.target.closest('.pc[data-id]');if(!tr)return;const p=byId(tr.dataset.id);if(e.target.closest('[data-note]')){noteOpen(p.id);return}if(e.target.closest('[data-ban]')){banOpen(p);return}const gb=e.target.closest('[data-gt]');if(gb){p.groups=p.groups||[];const g=gb.dataset.gt,i=p.groups.indexOf(g);i>=0?p.groups.splice(i,1):p.groups.push(g);save();renderPlayers();return}const sb=e.target.closest('[data-st]');if(sb){p.status=sb.dataset.st==='in'?undefined:sb.dataset.st;save();renderPlayers();renderPick();toast(p.name+'：'+sb.textContent);return}if(e.target.closest('[data-shot]')){shotP(p);return}const b=e.target.closest('[data-pos]');if(b){p.pos=p.pos||[];const x=b.dataset.pos,i=p.pos.indexOf(x);i>=0?p.pos.splice(i,1):p.pos.push(x);save();renderPlayers();return}if(e.target.closest('[data-open]'))openP(p)});
-$('#plist').addEventListener('change',e=>{const el=e.target.closest('[data-k]');if(!el)return;const p=byId(el.closest('.pc').dataset.id);p[el.dataset.k]=el.value.trim();save();if(el.dataset.k==='no'){el.classList.toggle('has',!!p.no);renderPick()}});
+$('#plist').addEventListener('change',e=>{if(e.target.matches('[data-dorm]')){const p=byId(e.target.closest('.pc').dataset.id);p.dorm=e.target.checked?'是':'否';save();toast(p.name+(e.target.checked?' 設為住宿生':' 取消住宿生'));if(pf==='dorm')renderPlayers();return}const el=e.target.closest('[data-k]');if(!el)return;const p=byId(el.closest('.pc').dataset.id);p[el.dataset.k]=el.value.trim();save();if(el.dataset.k==='no'){el.classList.toggle('has',!!p.no);renderPick()}});
 $('#bAdd').onclick=()=>{const p={id:uid(),name:'新球員',cls:'',no:'',pos:[],bt:'',h:'',w:'',size:'',note:'',active:true,contacts:[]};S.players.push(p);save();renderAll();openP(p)};
 
 /* ---------- detail dialog ---------- */
@@ -1257,15 +1258,16 @@ $('#bNew').onclick=()=>{S.cur=newMatch(S.cur.tpl);save();renderMatch()};
 $('#saved').onclick=e=>{const b=e.target.closest('[data-load]');if(!b)return;S.cur=JSON.parse(JSON.stringify(S.matches.find(x=>x.id===b.dataset.load)));save();renderMatch()};
 
 const act=()=>S.players.filter(p=>p.active!==false);
+const isDorm=p=>{const v=String(p.dorm||'').trim();return!!v&&!/^(否|不|無|no|n|x|0)/i.test(v)};
 function quickSel(k){const m=S.cur,L=act(),set=new Set(m.sel);let f;
  if(k==='all'){L.forEach(p=>ok(p,m)&&set.add(p.id))}else if(k==='none'){set.clear()}else if(k==='inv'){L.forEach(p=>set.has(p.id)?set.delete(p.id):set.add(p.id))}
- else if(k.startsWith('grp:')){const g=k.slice(4);L.filter(p=>(p.groups||[]).includes(g)&&ok(p,m)).forEach(p=>set.add(p.id))}
+ else if(k==='dorm'){L.filter(p=>isDorm(p)&&ok(p,m)).forEach(p=>set.add(p.id))}else if(k.startsWith('grp:')){const g=k.slice(4);L.filter(p=>(p.groups||[]).includes(g)&&ok(p,m)).forEach(p=>set.add(p.id))}
  else{f=k==='P'||k==='C'?p=>(p.pos||[]).includes(k):k==='IF'?isIF:k==='OF'?isOF:k==='hasNo'?p=>p.no!=='' && p.no!=null:p=>grade(p)===k.slice(1);L.filter(f).filter(p=>ok(p,m)).forEach(p=>set.add(p.id))}
  m.sel=[...set];save();renderPick()}
 function renderPick(){const m=S.cur,t=tplOf(m),L=act();
  const g=[...new Set(L.map(p=>grade(p)).filter(x=>x&&+x<=GMAX()))].sort().reverse();
  const gq=S.groups.map(g=>['grp:'+g.id,'+ '+g.name]);
- $('#quick').innerHTML=`<label class="hidebad"><input type="checkbox" id="hideBad" ${S.hideBad?'checked':''}>隱藏不符資格（${L.filter(p=>!ok(p,m)).length}）</label>`+[['all','全選（合格）'],...gq,...g.map(x=>['g'+x,'+ '+x+'年級']),['inv','反選'],['none','清除']].map(([k,l])=>`<button class="chip" data-q="${k}">${l}</button>`).join('');
+ $('#quick').innerHTML=`<label class="hidebad"><input type="checkbox" id="hideBad" ${S.hideBad?'checked':''}>隱藏不符資格（${L.filter(p=>!ok(p,m)).length}）</label>`+[['all','全選（合格）'],...gq,...g.map(x=>['g'+x,'+ '+x+'年級']),...(L.some(isDorm)?[['dorm','+ 住宿生']]:[]),['inv','反選'],['none','清除']].map(([k,l])=>`<button class="chip" data-q="${k}">${l}</button>`).join('');
  const n=m.sel.filter(id=>byId(id)).length;const nb=m.sel.map(byId).filter(p=>p&&!ok(p,m)).length;$('#cnt').textContent=n;$('#cnt').className=n>t.max||n<t.min?'bad':'';
  $('#cntTxt').innerHTML=`人已選・本賽事 ${t.min}–${t.max} 人${n>t.max?'（超過上限）':n<t.min&&n?'（未達下限）':''}${nb?`<br><span style="color:#ffb4a8">其中 ${nb} 位不符資格</span>`:''}`;
  if(!L.length){$('#pick').innerHTML='<div class="empty" style="grid-column:1/-1"><strong>先到「球員管理」匯入球員</strong></div>'}
