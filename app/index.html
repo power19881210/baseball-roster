@@ -337,7 +337,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
 .clsRow input{min-height:36px;padding:4px 8px}
 .today{background:var(--grass2);color:var(--grass);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
 .card.bad{opacity:.55;border-style:dashed}.card.bad[aria-pressed=true]{background:light-dark(#fde7e5,#3b1b19);color:var(--warn);border-color:var(--warn);opacity:1}
-.hidebad{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut)}.hidebad input{width:18px;min-height:18px}
+.enopt{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px 12px;border:1px solid var(--line,#dde5dc);border-radius:10px}.enopt>div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.enopt b{font-size:14px;min-width:2.5em}.hidebad{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut)}.hidebad input{width:18px;min-height:18px}
 .cedit{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .ch{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
 .ccs{display:flex;flex-wrap:wrap;gap:6px}
@@ -449,10 +449,13 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
         <div class="acts" style="margin-top:6px;align-items:center">
           <button class="btn ic i-dl" id="bEnroll">下載在學證明 Word</button>
           <select id="enMode" style="width:auto" aria-label="在學證明格式"><option value="ptc">縣運版（屏東縣格式，每頁 20 人）</option><option value="list">團體名冊（表格）</option><option value="tn">臺南市版（照片，每頁 10 人）</option><option value="photo">團體照片格式（每頁 8 人）</option><option value="one">個人（一人一張）</option></select>
-          <input id="enTitle" style="flex:1 1 260px;width:auto" aria-label="在學證明標題" placeholder="標題（留空用預設）"><label class="hidebad"><input type="checkbox" id="enId" checked>含身分證字號</label>
-          <select id="enSign" style="width:auto" aria-label="核章方式"><option value="three">核章：承辦人、主任、校長</option><option value="pri">核章：只蓋校長章</option><option value="big">核章：蓋校長大章（職銜簽名章）</option><option value="none">不放核章欄</option></select>
-          <label class="hidebad"><input type="checkbox" id="enDig">數位版（套用設定裡的數位印章）</label>
-          <span class="note">學校關防蓋在標題上；勾「數位版」會直接放入印章圖</span>
+          <input id="enTitle" style="flex:1 1 260px;width:auto" aria-label="在學證明標題" placeholder="標題（留空用預設）">
+        </div>
+        <div class="enopt" id="enOpt">
+          <div><b>內容</b><label class="hidebad"><input type="checkbox" data-eo="ph" checked>照片</label><label class="hidebad"><input type="checkbox" data-eo="id" checked>身分證字號</label><label class="hidebad"><input type="checkbox" data-eo="bd" checked>出生日期</label><label class="hidebad"><input type="checkbox" data-eo="sex" checked>性別</label></div>
+          <div><b>印章</b><label class="hidebad"><input type="checkbox" data-eo="gov" checked>學校關防</label><label class="hidebad"><input type="checkbox" data-eo="clerk" checked>承辦人</label><label class="hidebad"><input type="checkbox" data-eo="dir" checked>主任</label><label class="hidebad"><input type="checkbox" data-eo="pri" checked>校長</label><select data-eo="ps" style="width:auto" aria-label="校長用哪一顆章"><option value="s">校長職章（小章）</option><option value="b">校長大章（職銜簽名章）</option></select></div>
+          <div><b>格式</b><label class="hidebad"><input type="checkbox" data-eo="box" checked>畫印章格子</label><label class="hidebad"><input type="checkbox" data-eo="dig" id="enDig">數位版（套用設定裡的數位印章）</label></div>
+          <span class="note">關防蓋在標題上；不畫格子時改成一行「承辦人：　主任：　校長：」；校長大章不畫格子、不印「校長」字樣。性別只在團體名冊、個人格式出現。</span>
         </div>
       </div>
       <div class="panel" style="margin-top:16px">
@@ -719,7 +722,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
     <dt>個資安全？</dt><dd>資料不會上傳到任何伺服器；在「設定 → 一般」可勾選畫面遮蔽身分證字號。備份檔含學生個資，請妥善保管，勿放在公開雲端。</dd></dl></article>
 
    <article class="hs" id="h10"><h2><span class="n">V</span>版本紀錄</h2><p class="lead">目前版本：<b>V1.9</b>（2026-12-07）。備份檔會記錄是哪一版產生的。</p>
-    <ul><li><b>V1.9</b>（2026-12-07）：大頭照「去背」：在大頭照產生器按白底、淺藍底、淺灰底或自訂顏色，自動把背景換掉（在本機處理，照片不上傳），可勾「這批照片都套用」批次處理，隨時可還原原圖；在學證明縣運版一頁固定 20 人，照片維持大張；秩序冊「照片名冊（B 表式）」一張限 20 位（含隊職員），超過自動接第 2 張；核章新增「蓋校長大章」，數位印章可上傳校長大章。</li>
+    <ul><li><b>V1.9</b>（2026-12-07）：大頭照「去背」：在大頭照產生器按白底、淺藍底、淺灰底或自訂顏色，自動把背景換掉（在本機處理，照片不上傳），可勾「這批照片都套用」批次處理，隨時可還原原圖；在學證明縣運版一頁固定 20 人，照片維持大張；秩序冊「照片名冊（B 表式）」一張限 20 位（含隊職員），超過自動接第 2 張；在學證明可自行勾選內容（照片、身分證字號、出生日期、性別）、要蓋哪些章（學校關防、承辦人、主任、校長）、校長用小章或大章、要不要畫印章格子；核章新增「蓋校長大章」，數位印章可上傳校長大章。</li>
     <li><b>V1.8</b>（2026-12-07 更新）：球員卡新增「住宿生」勾選，球員名單可篩選住宿生，比賽選球員可一鍵「+ 住宿生」；匯入 Excel 會讀「衣服尺寸」（也認得尺寸、尺碼、球衣）與「備註」欄，重新匯入會更新尺寸；「球員名單」新增「下載匯入範本」，範本含衣服尺寸、投打、身高體重與家長聯絡人欄位和填寫說明。<br>（2026-12-06）：「比賽與報名」改成 6 個分頁（賽事資料、選球員・背號守位、隊職員、報名表、秩序冊、保險・在學證明），每頁有「下一步」；在學證明可選核章方式（承辦人・主任・校長／只蓋校長章／不放），並有「數位版」：在「設定 → 一般 → 數位印章」上傳學校關防、校長章、主任章、承辦人章（白底自動去除），學校關防會直接壓在標題上（可調深淺、可放在文字後面）；在學證明新增「臺南市版（照片，每頁 10 人）」；核章欄改為承辦人、主任、校長，學校關防直接蓋在標題上；並新增「縣運版（屏東縣格式）」：每頁 5×4 共 20 人，含姓名、生日、年班與大頭照，標題「○年縣運暨公教運動會各單項運動選手(在學證明書)」，下方有承辦人、主任、校長與日期；選縣市運動會範本時自動選這個格式。</li>
     <li><b>V1.7</b>（2026-12-06）：新增「下載在學證明 Word」三種格式：團體名冊（表格）、團體照片格式（每頁 8 人）、個人一人一張，可選是否含身分證字號，下方有承辦人、主任、校長核章欄，學校關防直接蓋在標題上。隊職員一般盃賽預設為領隊、總教練、教練 2 名、管理 1 名；每場比賽可用「＋教練、＋管理、＋副領隊、＋防護員」增加職位，或按 ✕ 移除，也能恢復範本預設；隊職員區顯示該賽事規程的職員名額（學生棒球聯賽、中華棒協、世界少棒聯盟）。</li>
     <li><b>V1.6</b>（2026-12-06 更新）：新增「下載保險名冊 Excel」（一張表：姓名、身分證字號、出生年月日、緊急聯絡人、關係、電話，可加隊職員）；轉學／禁賽可只填解禁日，每位球員按「禁賽」都會直接跳到設定區。<br>（2026-12-05）：賽事範本擴充為 1–12 月台灣少棒、青少棒賽事總表；報名表範本選單依地區（北、中、南、東、外島、跨區）分組並標示開賽月份；「賽事範本」頁可依地區篩選；每個賽事加上規定摘要與主辦單位公開規程連結（比賽規定以主辦單位當年公告為主，本系統僅供參考）。</li><li><b>V1.5</b>（2026-12-05）：
@@ -1451,8 +1454,11 @@ $('#enMode').addEventListener('change',()=>{$('#enMode').dataset.user='1';enPh()
 function enDef(mode,m){const yr=(m.d1?+String(m.d1).slice(0,4):new Date().getFullYear())-1911;return mode==='ptc'?`${yr}年縣運暨公教運動會各單項運動選手(在學證明書)`:mode==='tn'?`「${m.title||'○○比賽'}」在學證明書`:'在學證明書'}
 function enPh(){const t=$('#enTitle');if(!t)return;t.placeholder='標題（留空用預設：'+enDef($('#enMode').value,S.cur)+'）';t.value=S.cur.enTitle||''}
 $('#enTitle').addEventListener('input',e=>{S.cur.enTitle=e.target.value;save()});
-$('#bEnroll').onclick=async()=>{const BIGI=$('#enDig').checked&&S.seal&&S.seal.big?await trimImg(S.seal.big):null;const GOVF=$('#enDig').checked&&S.seal&&S.seal.gov?await fadeImg(S.seal.gov,(S.sealOpt||{}).a??0.6):null;if(typeof PizZip==='undefined')return toast('Word 元件載入失敗，請重新整理');const m=S.cur,L=rosterOf(m);if(!L.length)return toast('請先選擇球員');
- const mode=$('#enMode').value,useId=$('#enId').checked,sch=S.school||'○○學校',ev=m.title||'○○比賽',imgs=[];
+function enO(){const o=Object.assign({ph:1,id:1,bd:1,sex:1,gov:1,clerk:1,dir:1,pri:1,ps:'s',box:1,dig:0},S.enOpt||{});return o}
+function enOSync(){const o=enO();document.querySelectorAll('#enOpt [data-eo]').forEach(el=>{const k=el.dataset.eo;if(el.type==='checkbox')el.checked=!!o[k];else el.value=o[k]})}
+document.getElementById('enOpt').addEventListener('change',e=>{const el=e.target.closest('[data-eo]');if(!el)return;const o=enO();o[el.dataset.eo]=el.type==='checkbox'?(el.checked?1:0):el.value;S.enOpt=o;save()});enOSync();
+$('#bEnroll').onclick=async()=>{const EO=enO();const BIGI=EO.dig&&EO.pri&&EO.ps==='b'&&S.seal&&S.seal.big?await trimImg(S.seal.big):null;const GOVF=EO.dig&&EO.gov&&S.seal&&S.seal.gov?await fadeImg(S.seal.gov,(S.sealOpt||{}).a??0.6):null;if(typeof PizZip==='undefined')return toast('Word 元件載入失敗，請重新整理');const m=S.cur,L=rosterOf(m);if(!L.length)return toast('請先選擇球員');
+ const mode=$('#enMode').value,useId=!!EO.id,PHO=!!EO.ph,BDO=!!EO.bd,SXO=!!EO.sex,sch=S.school||'○○學校',ev=m.title||'○○比賽',imgs=[];
  const PW=11906,PH=16838,MG=mode==='ptc'||mode==='tn'?720:mode==='list'?850:1000,W=PW-MG*2,W2=W;
  const BD='<w:tcBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tcBorders>';
  const tc=(w,inner,span,vm)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span>1?`<w:gridSpan w:val="${span}"/>`:''}${vm?`<w:vMerge${vm==='s'?' w:val="restart"':''}/>`:''}${BD}<w:vAlign w:val="center"/><w:tcMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar></w:tcPr>${inner||wp('',0,0)}</w:tc>`;
@@ -1461,25 +1467,26 @@ $('#bEnroll').onclick=async()=>{const BIGI=$('#enDig').checked&&S.seal&&S.seal.b
  const T=(x,sz=24,c=1,b)=>wp(wr(x,sz,b),c,0);
  const photo=(p,w,h)=>{if(!p.photo)return T('（照片）',20);imgs.push(p.photo);const wE=Math.round(w/1440*914400),hE=Math.round(h/1440*914400);return wp(pic(imgs.length-1,wE,hE),1,0)};
  const brk='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
- const SM=$('#enSign').value,DIG=$('#enDig').checked,SE=S.seal||{};
+ const DIG=!!EO.dig,SE=S.seal||{},BOX=!!EO.box,PB=!!(EO.pri&&EO.ps==='b');
  if(DIG&&!SEALS.some(x=>SE[x[0]]))toast('還沒有上傳數位印章，先到「設定 → 一般 → 数位印章」上傳'.replace('数','數'));
  const EMU=914400/1440,stamp=(k,w)=>{if(!DIG||!SE[k])return'';imgs.push(SE[k]);return pic(imgs.length-1,Math.round(w*EMU),Math.round(w*EMU))};
  const SO=S.sealOpt||{a:0.6,behind:true};const sealOver=()=>{if(!DIG||!GOVF)return'';imgs.push(GOVF);const z=Math.round(2600*EMU);return apic(imgs.length-1,z,z,-Math.round(700*EMU),SO.behind!==false)};
  const bigSz=(mw,mh)=>{const r=BIGI?BIGI.r:1;let w=mw,h=w*r;if(h>mh){h=mh;w=h/r}return[Math.round(w),Math.round(h)]};const bigPic=(mw,mh,dy)=>{if(!DIG||!BIGI)return'';imgs.push(BIGI.d);const[w,h]=bigSz(mw,mh);return apic(imgs.length-1,Math.round(w*EMU),Math.round(h*EMU),Math.round(dy*EMU),true,'right')};
- const roles=SM==='big'?[['big','校　長']]:SM==='pri'?[['pri','校　長']]:SM==='three'?[['clerk','承辦人'],['dir','主　任'],['pri','校　長']]:[];
- const sign=()=>{if(!roles.length)return wp('',0,200)+wp(wr(rocLong(),26),1,0);if(SM==='big')return`<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="360" w:after="${bigSz(4300,2000)[1]+300}"/></w:pPr>${bigPic(4300,2000,380)+wr('　',28)}</w:p>`+wp(wr(rocLong(),26),1,0);const BIG=SM==='big',cw=Math.round(W/(BIG?2.6:3)),g=roles.map(()=>cw);
-  const t=`<w:tbl><w:tblPr><w:tblW w:w="${cw*roles.length}" w:type="dxa"/><w:jc w:val="${roles.length===1?'right':'center'}"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${g.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${tr(roles.map((r,i)=>tc(g[i],T(r[1],24,1,1))).join(''),480)+tr(roles.map((r,i)=>{const st=stamp(r[0],BIG?2300:1100);return tc(g[i],st?wp(st,1,0):'')}).join(''),BIG?2600:1300)}</w:tbl>`;
-  return wp('',0,120)+t+wp(wr(rocLong(),26),1,0)};
- const signLine=()=>!roles.length?'':SM==='big'?`<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="0" w:after="${Math.max(300,bigSz(3800,1800)[1]-200)}"/></w:pPr>${bigPic(3800,1800,0)+wr('　',28)}</w:p>`:wp(roles.map(r=>wr(r[1].replace(/　/g,'')+'：',28)+(stamp(r[0],900)||wr('　　　　　　　　',28))+wr('　　',28)).join(''),0,300);
+ const roles=[...(EO.clerk?[['clerk','承辦人']]:[]),...(EO.dir?[['dir','主　任']]:[]),...(EO.pri&&!PB?[['pri','校　長']]:[])];
+ const bigPara=(mw,mh,dy,before)=>PB?`<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="${before}" w:after="${bigSz(mw,mh)[1]+200}"/></w:pPr>${bigPic(mw,mh,dy)+wr('　',28)}</w:p>`:'';
+ const sTable=(h1=480,h2=1300,sw=1100)=>{const cw=Math.round(W/3),g=roles.map(()=>cw);return`<w:tbl><w:tblPr><w:tblW w:w="${cw*roles.length}" w:type="dxa"/><w:jc w:val="${roles.length===1?'right':'center'}"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${g.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${tr(roles.map((r,i)=>tc(g[i],T(r[1],24,1,1))).join(''),h1)+tr(roles.map((r,i)=>{const st=stamp(r[0],sw);return tc(g[i],st?wp(st,1,0):'')}).join(''),h2)}</w:tbl>`};
+ const sLine=(after)=>`<w:p><w:pPr><w:jc w:val="${roles.length===1?'right':'left'}"/><w:spacing w:before="0" w:after="${after}"/></w:pPr>${roles.map(r=>wr(r[1].replace(/　/g,'')+'：',28)+(stamp(r[0],900)||wr('　　　　　　　　',28))+wr('　　',28)).join('')}</w:p>`;
+ const sign=()=>{let h=wp('',0,120);if(roles.length)h+=BOX?sTable():wp('',0,200)+sLine(200);h+=bigPara(4300,2000,380,roles.length?120:360);if(!roles.length&&!PB)h+=wp('',0,200);return h+wp(wr(rocLong(),26),1,0)};
+ const signLine=()=>(roles.length?(BOX?sTable(380,950,850)+wp('',0,100):sLine(300)):'')+bigPara(3800,1800,0,0);
  const head=(sub,pb,ttl)=>`<w:p><w:pPr>${pb?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr>${sealOver()}${wr(sch,32,1)}</w:p>`+wp(wr(ttl||m.enTitle||'在學證明書',40,1),1,80)+(sub?wp(wr(sub,24),1,160):'');
  let body='';
  if(mode==='list'){
-  const cols=[['序號',0.08],['姓名',0.17],['性別',0.08],['出生年月日',0.19],...(useId?[['身分證字號',0.2]]:[]),['年級班級',0.16],['備註',0.12]];const sum=cols.reduce((a,c)=>a+c[1],0),g=cols.map(c=>Math.floor(W*c[1]/sum));
+  const cols=[['序號',0.08],['姓名',0.17],...(SXO?[['性別',0.08]]:[]),...(BDO?[['出生年月日',0.19]]:[]),...(useId?[['身分證字號',0.2]]:[]),['年級班級',0.16],['備註',0.12]];const sum=cols.reduce((a,c)=>a+c[1],0),g=cols.map(c=>Math.floor(W*c[1]/sum));
   let rows=tr(cols.map((c,i)=>tc(g[i],T(c[0],24,1,1))).join(''),460);
-  L.forEach((p,n)=>{const v=[String(n+1),p.name,sexOf(p.idno)||'',fdate(p.birth,'roc'),...(useId?[p.idno||'']:[]),clsTxt(p),''];rows+=tr(v.map((x,i)=>tc(g[i],T(x,L.length>16?22:24))).join(''),L.length>16?360:440)});
+  L.forEach((p,n)=>{const v=[String(n+1),p.name,...(SXO?[sexOf(p.idno)||'']:[]),...(BDO?[fdate(p.birth,'roc')]:[]),...(useId?[p.idno||'']:[]),clsTxt(p),''];rows+=tr(v.map((x,i)=>tc(g[i],T(x,L.length>16?22:24))).join(''),L.length>16?360:440)});
   body=head('參加：'+ev)+tbl(g,rows)+wp('',0,120)+wp(wr(`經查上列學生共 ${L.length} 名，確為本校在籍在學學生屬實，並符合參賽資格規定，特此證明。`,26),0,0)+sign();
  }else if(mode==='ptc'){
-  const N=5,cw=Math.floor(W2/N),PER=20,GR=PER/N,TH=GR>4?300:400,phH=GR>4?Math.min(1650,Math.floor((10900-GR*(3*TH+160))/GR)):1460,phW=Math.round(phH*3/4),SZ0=GR>4?20:24;const yr=(m.d1?+String(m.d1).slice(0,4):new Date().getFullYear())-1911;
+  const N=5,cw=Math.floor(W2/N),PER=20,GR=PER/N,TH=GR>4?300:400,phH=GR>4?Math.min(1650,Math.floor((10900-GR*(3*TH+160))/GR)):(BOX&&roles.length?1280:1460),phW=Math.round(phH*3/4),SZ0=GR>4?20:24;const yr=(m.d1?+String(m.d1).slice(0,4):new Date().getFullYear())-1911;
   const grp=m.group||(LV().n+'組');const SZ=SZ0;
   const tcP=(w,inner,vc)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${vc?'<w:vAlign w:val="center"/>':''}<w:tcMar><w:top w:w="20" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar></w:tcPr>${inner||wp('',0,0)}</w:tc>`;
   const TX=t=>wp(wr(t,SZ),0,0);
@@ -1490,27 +1497,27 @@ $('#bEnroll').onclick=async()=>{const BIGI=$('#enDig').checked&&S.seal&&S.seal.b
   for(let k=0;k<L.length;k+=PER){const g=L.slice(k,k+PER);let rows='';
    for(let r=0;r<PER;r+=N){const row=[];for(let c=0;c<N;c++)row.push(g[r+c]);if(r>=g.length&&k>0)break;
     rows+=tr(row.map(p=>tcP(cw,TX(p?'姓名：'+p.name:'姓名：'))).join(''),TH)
-     +tr(row.map(p=>tcP(cw,TX(p?'生日：'+fdate(p.birth,'roc'):'生日：　 .　 .'))).join(''),TH)
+     +(BDO?tr(row.map(p=>tcP(cw,TX(p?'生日：'+fdate(p.birth,'roc'):'生日：　 .　 .'))).join(''),TH):'')
      +tr(row.map(p=>tcP(cw,TX(p?clsP(p):'　 年　 班'))).join(''),TH)
-     +tr(row.map(p=>tcP(cw,phC(p),1)).join(''),phH+160,1)}
+     +(PHO?tr(row.map(p=>tcP(cw,phC(p),1)).join(''),phH+160,1):'')}
    body+=`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="80"/></w:pPr>${sealOver()}${wr(m.enTitle||enDef('ptc',m),36,1)}</w:p>`
     +wp(wr(`比賽項目：棒球　　組別：${grp}　　單位名稱：${sch}`+(L.length>PER?`　　（第 ${k/PER+1} 頁，共 ${Math.ceil(L.length/PER)} 頁）`:''),24),0,60)
     +tblP(rows)+wp('',0,60)+wp(wr('註：因必須負擔文書法等行政責任，請各校行政人員切勿虛報。',28),0,360)
     +signLine()
     +wp(wr('中　　華　　民　　國　　　　　　年　　　　　　月　　　　　　日',28),1,0)}
  }else if(mode==='photo'||mode==='tn'){const tn=mode==='tn',per=tn?10:8;
-  const cw=Math.floor(W/2),pw=tn?1300:1500,ph=tn?1720:2000,lw=1300,vw=cw-pw-lw;
+  const cw=Math.floor(W/2),pw=PHO?(tn?1300:1500):0,ph=tn?1720:2000,lw=1300,vw=cw-pw-lw;
   for(let k=0;k<L.length;k+=per){const grp=L.slice(k,k+per);let rows='';
-   for(let r=0;r<grp.length;r+=2){const pr=[grp[r],grp[r+1]];const lines=[['姓名',p=>p.name],['年級班級',p=>clsTxt(p)],['出生日期',p=>fdate(p.birth,'roc')],...(useId?[['身分證',p=>p.idno||'']]:[])];
-    lines.forEach((ln,j)=>{rows+=tr(pr.map(p=>(j===0?tc(pw,p?photo(p,pw-200,ph-200):'',1,'s'):tc(pw,'',1,'c'))+tc(lw,T(ln[0],22,1,1))+tc(vw,T(p?ln[1](p):'',22))).join(''),Math.round(ph/lines.length),1)})}
-   const pg=L.length>per?`（第 ${k/per+1} 頁，共 ${Math.ceil(L.length/per)} 頁）`:'';const g6=[pw,lw,vw,pw,lw,vw];
-   const info=tn?tbl([lw,pw+vw-lw,lw,vw,lw,pw],tr(tc(lw,T('學校名稱',22,1,1))+tc(pw+vw-lw,T(sch,22))+tc(lw,T('聯絡人',22,1,1))+tc(vw,T(m.con||'',22))+tc(lw,T('聯絡電話',22,1,1))+tc(pw,T(m.tel||'',22)),460))+wp('',0,60):'';
+   for(let r=0;r<grp.length;r+=2){const pr=[grp[r],grp[r+1]];const lines=[['姓名',p=>p.name],['年級班級',p=>clsTxt(p)],...(BDO?[['出生日期',p=>fdate(p.birth,'roc')]]:[]),...(useId?[['身分證',p=>p.idno||'']]:[])];
+    lines.forEach((ln,j)=>{rows+=tr(pr.map(p=>(PHO?(j===0?tc(pw,p?photo(p,pw-200,ph-200):'',1,'s'):tc(pw,'',1,'c')):'')+tc(lw,T(ln[0],22,1,1))+tc(vw,T(p?ln[1](p):'',22))).join(''),PHO?Math.round(ph/lines.length):460,PHO)})}
+   const pg=L.length>per?`（第 ${k/per+1} 頁，共 ${Math.ceil(L.length/per)} 頁）`:'';const g6=PHO?[pw,lw,vw,pw,lw,vw]:[lw,vw,lw,vw];const ia=Math.floor((W-3*lw)/3);
+   const info=tn?tbl([lw,ia,lw,ia,lw,W-3*lw-2*ia],tr(tc(lw,T('學校名稱',22,1,1))+tc(ia,T(sch,22))+tc(lw,T('聯絡人',22,1,1))+tc(ia,T(m.con||'',22))+tc(lw,T('聯絡電話',22,1,1))+tc(W-3*lw-2*ia,T(m.tel||'',22)),460))+wp('',0,60):'';
    body+=(tn?`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>${sealOver()}${wr(m.enTitle||enDef('tn',m),34,1)}</w:p>`+(pg?wp(wr(pg,22),1,60):''):head('參加：'+ev+(pg?'　'+pg:''),k>0))+info+tbl(g6,rows)+wp('',0,80)
     +(tn?wp(wr('※在學證明書正本請自行留存，並於比賽期間攜帶以利查核。',22),0,40):'')+wp(wr('經查上列學生，確為本校在籍在學學生屬實，並符合參賽資格規定，特此證明。',26),0,0)+sign()}
  }else{
-  L.forEach((p,n)=>{const lw=2000,pw=2600,vw=W-lw-pw;const rows=[['姓　　名',p.name],['性　　別',sexOf(p.idno)||''],['出生年月日',fdate(p.birth,'roc')],...(useId?[['身分證字號',p.idno||'']]:[]),['就讀年級',clsTxt(p)],['證明用途','參加「'+ev+'」']];
-   const rh=Math.max(560,Math.round(3300/rows.length));let R2='';rows.forEach((r,i)=>{R2+=tr(tc(lw,T(r[0],26,1,1))+tc(vw,T(r[1],26,0))+(i===0?tc(pw,photo(p,pw-300,Math.min(3000,rh*rows.length-300)),1,'s'):tc(pw,'',1,'c')),rh,1)});
-   body+=head('',n>0)+tbl([lw,vw,pw],R2)+wp('',0,200)+wp(wr(`茲證明　${p.name}　為本校 ${clsTxt(p)} 在學學生，特此證明。`,28),0,0)+sign()})}
+  L.forEach((p,n)=>{const lw=2000,pw=PHO?2600:0,vw=W-lw-pw;const rows=[['姓　　名',p.name],...(SXO?[['性　　別',sexOf(p.idno)||'']]:[]),...(BDO?[['出生年月日',fdate(p.birth,'roc')]]:[]),...(useId?[['身分證字號',p.idno||'']]:[]),['就讀年級',clsTxt(p)],['證明用途','參加「'+ev+'」']];
+   const rh=Math.max(560,Math.round(3300/rows.length));let R2='';rows.forEach((r,i)=>{R2+=tr(tc(lw,T(r[0],26,1,1))+tc(vw,T(r[1],26,0))+(PHO?(i===0?tc(pw,photo(p,pw-300,Math.min(3000,rh*rows.length-300)),1,'s'):tc(pw,'',1,'c')):''),rh,1)});
+   body+=head('',n>0)+tbl(PHO?[lw,vw,pw]:[lw,vw],R2)+wp('',0,200)+wp(wr(`茲證明　${p.name}　為本校 ${clsTxt(p)} 在學學生，特此證明。`,28),0,0)+sign()})}
  const sect=`<w:sectPr><w:pgSz w:w="${PW}" w:h="${PH}"/><w:pgMar w:top="${MG}" w:right="${MG}" w:bottom="${MG}" w:left="${MG}" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr>`;
  saveFile(fname(ev)+' 在學證明（'+{ptc:'縣運版',tn:'臺南市版',list:'團體名冊',photo:'照片',one:'個人'}[mode]+'）.docx',docxPack(body,imgs,sect));toast('已下載在學證明，請列印後核章、蓋學校關防')};
 $('#bRoster').onclick=()=>{const m=S.cur,L=rosterOf(m);if(!L.length)return toast('請先選擇球員');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,buildList(L,m,LISTC(m).slice(0,8)),'出賽名單');saveFile(fname(m.title)+' 球員名單.xlsx',wbOut(wb))};
@@ -2031,7 +2038,7 @@ function setMT(k){S.mtab=k;document.querySelectorAll('#mTabs [data-mt]').forEach
  const mk=(h,...els)=>{const p=document.createElement('div');p.className='panel';if(h)p.innerHTML=`<h2>${h}</h2>`;els.forEach(e=>e&&p.appendChild(e));return p};
  const sb=$('#staffBox');sb.classList.remove('full');sb.style.gridTemplateColumns='repeat(auto-fill,minmax(min(100%,320px),1fr))';
  const pickP=mk('選擇參賽球員',right.querySelector('.tally'),$('#quick').closest('.bar'),$('#pick'));const lu=right.querySelector('.lineup');
- const parts={info:[info],pick:[pickP,lu],staff:[mk('隊職員（領隊・教練・管理）',sb)],form:[right.querySelector('.prev')],book:[$('#bBook').closest('.panel')],docs:[mk('保險名冊・在學證明',$('#bIns').closest('.acts'),$('#bEnroll').closest('.acts'))]};
+ const parts={info:[info],pick:[pickP,lu],staff:[mk('隊職員（領隊・教練・管理）',sb)],form:[right.querySelector('.prev')],book:[$('#bBook').closest('.panel')],docs:[mk('保險名冊・在學證明',$('#bIns').closest('.acts'),$('#bEnroll').closest('.acts'),$('#enOpt'))]};
  const bar=document.createElement('div');bar.className='sgtabs mtabs';bar.id='mTabs';bar.setAttribute('role','tablist');bar.innerHTML=MT.map(([k,n],i)=>`<button type="button" data-mt="${k}" aria-pressed="false"><span class="n">${i+1}</span>${n}</button>`).join('');
  const box=document.createElement('div');box.id='mPanes';
  MT.forEach(([k],i)=>{const p=document.createElement('div');p.className='mpane';p.dataset.mp=k;parts[k].forEach((e,j)=>{if(e){e.style.marginTop=j?'16px':'0';p.appendChild(e)}});
