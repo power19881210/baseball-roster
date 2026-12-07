@@ -719,7 +719,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
     <dt>個資安全？</dt><dd>資料不會上傳到任何伺服器；在「設定 → 一般」可勾選畫面遮蔽身分證字號。備份檔含學生個資，請妥善保管，勿放在公開雲端。</dd></dl></article>
 
    <article class="hs" id="h10"><h2><span class="n">V</span>版本紀錄</h2><p class="lead">目前版本：<b>V1.9</b>（2026-12-07）。備份檔會記錄是哪一版產生的。</p>
-    <ul><li><b>V1.9</b>（2026-12-07）：大頭照「去背」：在大頭照產生器按白底、淺藍底、淺灰底或自訂顏色，自動把背景換掉（在本機處理，照片不上傳），可勾「這批照片都套用」批次處理，隨時可還原原圖；在學證明縣運版一頁固定 20 人，照片維持大張；核章新增「蓋校長大章」，數位印章可上傳校長大章。</li>
+    <ul><li><b>V1.9</b>（2026-12-07）：大頭照「去背」：在大頭照產生器按白底、淺藍底、淺灰底或自訂顏色，自動把背景換掉（在本機處理，照片不上傳），可勾「這批照片都套用」批次處理，隨時可還原原圖；在學證明縣運版一頁固定 20 人，照片維持大張；秩序冊「照片名冊（B 表式）」一張限 20 位（含隊職員），超過自動接第 2 張；核章新增「蓋校長大章」，數位印章可上傳校長大章。</li>
     <li><b>V1.8</b>（2026-12-07 更新）：球員卡新增「住宿生」勾選，球員名單可篩選住宿生，比賽選球員可一鍵「+ 住宿生」；匯入 Excel 會讀「衣服尺寸」（也認得尺寸、尺碼、球衣）與「備註」欄，重新匯入會更新尺寸；「球員名單」新增「下載匯入範本」，範本含衣服尺寸、投打、身高體重與家長聯絡人欄位和填寫說明。<br>（2026-12-06）：「比賽與報名」改成 6 個分頁（賽事資料、選球員・背號守位、隊職員、報名表、秩序冊、保險・在學證明），每頁有「下一步」；在學證明可選核章方式（承辦人・主任・校長／只蓋校長章／不放），並有「數位版」：在「設定 → 一般 → 數位印章」上傳學校關防、校長章、主任章、承辦人章（白底自動去除），學校關防會直接壓在標題上（可調深淺、可放在文字後面）；在學證明新增「臺南市版（照片，每頁 10 人）」；核章欄改為承辦人、主任、校長，學校關防直接蓋在標題上；並新增「縣運版（屏東縣格式）」：每頁 5×4 共 20 人，含姓名、生日、年班與大頭照，標題「○年縣運暨公教運動會各單項運動選手(在學證明書)」，下方有承辦人、主任、校長與日期；選縣市運動會範本時自動選這個格式。</li>
     <li><b>V1.7</b>（2026-12-06）：新增「下載在學證明 Word」三種格式：團體名冊（表格）、團體照片格式（每頁 8 人）、個人一人一張，可選是否含身分證字號，下方有承辦人、主任、校長核章欄，學校關防直接蓋在標題上。隊職員一般盃賽預設為領隊、總教練、教練 2 名、管理 1 名；每場比賽可用「＋教練、＋管理、＋副領隊、＋防護員」增加職位，或按 ✕ 移除，也能恢復範本預設；隊職員區顯示該賽事規程的職員名額（學生棒球聯賽、中華棒協、世界少棒聯盟）。</li>
     <li><b>V1.6</b>（2026-12-06 更新）：新增「下載保險名冊 Excel」（一張表：姓名、身分證字號、出生年月日、緊急聯絡人、關係、電話，可加隊職員）；轉學／禁賽可只填解禁日，每位球員按「禁賽」都會直接跳到設定區。<br>（2026-12-05）：賽事範本擴充為 1–12 月台灣少棒、青少棒賽事總表；報名表範本選單依地區（北、中、南、東、外島、跨區）分組並標示開賽月份；「賽事範本」頁可依地區篩選；每個賽事加上規定摘要與主辦單位公開規程連結（比賽規定以主辦單位當年公告為主，本系統僅供參考）。</li><li><b>V1.5</b>（2026-12-05）：
@@ -1340,9 +1340,12 @@ function renderBook(){const m=S.cur,t=tplOf(m),lay=$('#bkLay').value,ori=$('#bkO
  $('#bookTxt').textContent=rosterOf(m).length?bookText(m,rosterOf(m),$('#bkFmt').value):'';
  if(!rosterOf(m).length){$('#book').innerHTML='<p class="note">先選擇出賽球員。</p>';return}
  const ph=c=>`<td class="phc" data-${c.staff?'sk':'ph'}="${c.staff?esc(c.name):c.pid||''}">${c.photo?`<img src="${c.photo}" alt="">`:c.blank?'':'<span class="em">點此加照片</span>'}</td>`;
- const title=esc(m.title||'○○盃')+(lay==='btab'?'報名表(B表)':'　秩序冊');let h=`<div class="bkpage ${ori}" style="--ph:${ori==='l'?80:96}px"><h3>${title}</h3>`;
- if(lay==='btab'){const st=staffList(m);const sv=i=>esc((st[i]||{}).name||''),sr=i=>esc((st[i]||{}).role||'教練');
-  h+=`<table><tr><td>隊　名</td><td>${esc(m.team)}</td><td>聯絡人</td><td>${esc(m.con)}</td><td>行動電話</td><td>${esc(m.tel)}</td><td>傳　真</td><td>${esc(m.fax)}</td></tr><tr><td>${sr(0)}</td><td>${sv(0)}</td><td>${sr(1)}</td><td>${sv(1)}</td><td>${sr(2)}</td><td>${sv(2)}</td><td>${sr(3)}</td><td>${sv(3)}</td></tr><tr><td>地　址</td><td colspan="3">${esc(m.addr)}</td><td>電子信箱</td><td colspan="3">${esc(m.mail)}</td></tr></table>`}
+ const title=esc(m.title||'○○盃')+(lay==='btab'?'報名表(B表)':'　秩序冊');
+ if(lay==='btab'){const BP=20,pg=Math.max(1,Math.ceil(cells.length/BP));let out='';for(let k=0;k<pg;k++)out+=bPage(k,cells.slice(k*BP,k*BP+BP),pg);$('#book').innerHTML=out+(cells.length>BP?`<p class="note">B 表一張限 ${BP} 位（含隊職員），共 ${pg} 張。</p>`:'');return}
+ function bPage(k,cells,pg){let h=`<div class="bkpage ${ori}" style="--ph:${ori==='l'?80:96}px"><h3>${title}${pg>1?`（第 ${k+1} 張，共 ${pg} 張）`:''}</h3>`;const st=staffList(m);const sv=i=>esc((st[i]||{}).name||''),sr=i=>esc((st[i]||{}).role||'教練');
+  h+=`<table><tr><td>隊　名</td><td>${esc(m.team)}</td><td>聯絡人</td><td>${esc(m.con)}</td><td>行動電話</td><td>${esc(m.tel)}</td><td>傳　真</td><td>${esc(m.fax)}</td></tr><tr><td>${sr(0)}</td><td>${sv(0)}</td><td>${sr(1)}</td><td>${sv(1)}</td><td>${sr(2)}</td><td>${sv(2)}</td><td>${sr(3)}</td><td>${sv(3)}</td></tr><tr><td>地　址</td><td colspan="3">${esc(m.addr)}</td><td>電子信箱</td><td colspan="3">${esc(m.mail)}</td></tr></table>`;
+  h+='<table style="margin-top:-1px">';for(let i=0;i<cells.length;i+=N){const row=cells.slice(i,i+N);while(row.length<N)row.push({blank:1,l1:'',l2:''});h+='<tr>'+row.map(c=>`<td class="lb">${esc(c.l1)}<br>${esc(c.l2)}</td>`).join('')+'</tr><tr>'+row.map(ph).join('')+'</tr>'}return h+'</table></div>'}
+ let h=`<div class="bkpage ${ori}" style="--ph:${ori==='l'?80:96}px"><h3>${title}</h3>`;
  if(lay==='btab'||lay==='grid'){h+='<table style="margin-top:-1px">';for(let i=0;i<cells.length;i+=N){const row=cells.slice(i,i+N);while(row.length<N)row.push({blank:1,l1:'',l2:''});
    if(lay==='btab')h+='<tr>'+row.map(c=>`<td class="lb">${esc(c.l1)}<br>${esc(c.l2)}</td>`).join('')+'</tr><tr>'+row.map(ph).join('')+'</tr>';
    else h+='<tr>'+row.map(ph).join('')+'</tr><tr>'+row.map(c=>`<td style="text-align:center">${c.blank&&!c.name?'':`<b>${esc(c.staff?c.role:c.no)}</b> ${esc(c.name||'')}<br><small>${esc(c.staff?(c.no?'背號 '+c.no:''):c.sub||'')}</small>`}</td>`).join('')+'</tr>'}h+='</table>'}
@@ -1374,11 +1377,16 @@ $('#bBook').onclick=()=>{if(typeof PizZip==='undefined')return toast('Word 元�
  const picCell=(c,w,hT)=>{if(c.photo){imgs.push(c.photo);const hE=Math.round((hT-120)/1440*914400),wE=Math.min(Math.round(hE*3/4),Math.round((w-160)/1440*914400));return wp(pic(imgs.length-1,wE,Math.round(wE*4/3)),1,0)}return wp('',1,0)};
  let body=wp(wr((m.title||'○○盃')+(lay==='btab'?'報名表(B表)':'　秩序冊'),32,1),1,120);
  const pairs=Math.ceil(cells.length/N);
- if(lay==='btab'){const st=staffList(m);const lw=Math.round(W*0.095),vw=Math.round((W-lw*4)/4);const g=[lw,vw,lw,vw,lw,vw,lw,vw];const sv=i=>(st[i]||{}).name||'',sr=i=>(st[i]||{}).role||'教練';
+ const bHead=()=>{const st=staffList(m);const lw=Math.round(W*0.095),vw=Math.round((W-lw*4)/4);const g=[lw,vw,lw,vw,lw,vw,lw,vw];const sv=i=>(st[i]||{}).name||'',sr=i=>(st[i]||{}).role||'教練';
   body+=tbl(g,tr(tc(lw,T('隊　名'))+tc(vw,T(m.team||'',22,1))+tc(lw,T('聯絡人'))+tc(vw,T(m.con||'',22,1))+tc(lw,T('行動電話'))+tc(vw,T(m.tel||'',22,1))+tc(lw,T('傳　真'))+tc(vw,T(m.fax||'',22,1)),460)
    +tr(tc(lw,T(sr(0)))+tc(vw,T(sv(0),22,1))+tc(lw,T(sr(1)))+tc(vw,T(sv(1),22,1))+tc(lw,T(sr(2)))+tc(vw,T(sv(2),22,1))+tc(lw,T(sr(3)))+tc(vw,T(sv(3),22,1)),460)
-   +tr(tc(lw,T('地　址'))+tc(vw*2+lw,T(m.addr||'',22,1),3)+tc(lw,T('電子信箱'))+tc(vw*2+lw,T(m.mail||'',22,1),3),460))}
- if(lay==='btab'||lay==='grid'){const cw=Math.floor(W/N),labH=lay==='btab'?560:520;const avail=PH-MG*2-(lay==='btab'?2900:1400);const phH=Math.max(1000,Math.min(2600,Math.floor(avail/pairs)-labH-220));let rows='';
+   +tr(tc(lw,T('地　址'))+tc(vw*2+lw,T(m.addr||'',22,1),3)+tc(lw,T('電子信箱'))+tc(vw*2+lw,T(m.mail||'',22,1),3),460))};
+ if(lay==='btab'){const BP=20,pgs=Math.max(1,Math.ceil(cells.length/BP)),cw=Math.floor(W/N),labH=560,rowsP=Math.ceil(BP/N);const phH=Math.max(1000,Math.min(2600,Math.floor((PH-MG*2-2900-700)/rowsP)-labH-60));body='';
+  for(let k=0;k<pgs;k++){const pc=cells.slice(k*BP,k*BP+BP);while(pc.length<rowsP*N&&pc.length<BP)pc.push({blank:1,l1:'',l2:''});
+   body+=`<w:p><w:pPr>${k?'<w:pageBreakBefore/>':''}<w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>${wr((m.title||'○○盃')+'報名表(B表)'+(pgs>1?`（第 ${k+1} 張，共 ${pgs} 張）`:''),32,1)}</w:p>`;bHead();let rows='';
+   for(let i=0;i<pc.length;i+=N){const row=pc.slice(i,i+N);while(row.length<N)row.push({blank:1,l1:'',l2:''});rows+=tr(row.map(c=>tc(cw,T(c.l1,21)+T(c.l2,21))).join(''),labH)+tr(row.map(c=>tc(cw,picCell(c,cw,phH),1,1)).join(''),phH,1)}
+   body+=tbl(Array(N).fill(cw),rows)}}
+ else if(lay==='grid'){const cw=Math.floor(W/N),labH=lay==='btab'?560:520;const avail=PH-MG*2-(lay==='btab'?2900:1400);const phH=Math.max(1000,Math.min(2600,Math.floor(avail/pairs)-labH-220));let rows='';
   for(let i=0;i<cells.length;i+=N){const row=cells.slice(i,i+N);while(row.length<N)row.push({blank:1,l1:'',l2:''});
    const lab=row.map(c=>tc(cw,lay==='btab'?T(c.l1,21)+T(c.l2,21):(c.blank&&!c.name?wp('',1,0):wp((c.staff?wr(c.role+' ',20,1):wr(String(c.no||'')+' ',24,1,'C2562A'))+wr(c.name||'',22,1),1,0)+wp(wr(c.staff?(c.no?'背號 '+c.no:''):(c.sub||''),18,0,'555555'),1,0)))).join('');
    const phr=row.map(c=>tc(cw,picCell(c,cw,phH),1,1)).join('');
