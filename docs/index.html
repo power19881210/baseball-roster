@@ -48,7 +48,7 @@ h2 .k{display:inline-block;width:10px;height:26px;background:var(--clay);border-
 .card h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:10px}
 .card h3 .e{font-size:26px}
 .card p{margin:0;color:#3d4b41;font-size:16px}
-.card ul{margin:6px 0 0;padding-left:20px;font-size:16px;color:#3d4b41}
+.card.wide{grid-column:1/-1}.card h3 small{font-size:14px;font-weight:700;color:#6a7a6e;margin-left:6px}.rev{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.rev th,.rev td{border-bottom:1px solid #dde5dc;padding:7px 8px;text-align:left;vertical-align:top}.rev th{background:#eef3ec;font-size:14px}.rev td:nth-child(-n+2){white-space:nowrap}.revnote{font-size:14px;color:#6a7a6e;margin:8px 0 0}@media(max-width:640px){.rev,.rev tbody,.rev tr,.rev td{display:block;width:auto}.rev tr:first-child{display:none}.rev tr{border-bottom:1px solid #dde5dc;padding:6px 0}.rev td{border:0;padding:2px 4px}.rev td:nth-child(2){color:#6a7a6e;font-size:13px}}.card ul{margin:6px 0 0;padding-left:20px;font-size:16px;color:#3d4b41}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pill{display:inline-block;background:var(--grass2);color:var(--grass);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:800;margin:2px 4px 2px 0}
 .pill.c{background:var(--clay2);color:#a6461a}
@@ -111,7 +111,7 @@ footer a{color:#fff}
 
 <div class="hero" id="top"><div class="wrap">
  <div>
-  <span class="ver">V1.9・免費使用・資料不上傳</span>
+  <span class="ver">V1.9 第 5 版（2026-12-07 13:16）・免費使用・資料不上傳</span>
   <h1>國小、國中棒球隊<br><span style="white-space:nowrap">球員管理與比賽報名</span><br><span style="color:#ffd9c2">一套搞定</span></h1>
   <p>球員資料、大頭照、狀況紀錄放在一起；每場比賽勾選球員、填背號守位，就能輸出報名表、秩序冊、球員卡與授權書。資料只存在自己的電腦。</p>
   <div class="btns"><a class="btn pri" href="#dl">下載安裝</a><a class="btn ghost" href="#how">看使用方法</a></div>
@@ -229,7 +229,7 @@ footer a{color:#fff}
 <section class="alt" id="ver"><div class="wrap">
  <h2><span class="k"></span>版本紀錄</h2>
  <div class="grid">
-  <div class="card"><h3>V1.9</h3><ul><li>大頭照一鍵去背：白底、淺藍底、淺灰底或自訂顏色，可批次處理</li><li>縣運版在學證明一頁 20 人，照片維持大張</li><li>B 表（照片名冊）一張限 20 位，超過自動接下一張</li><li>可蓋校長大章；學校關防可調淡、放在文字後面</li></ul></div>
+  <div class="card wide"><h3>V1.9 <small>目前：第 5 版（2026-12-07 13:16）</small></h3><table class="rev"><tr><th>小改版</th><th>日期與時間</th><th>內容</th></tr><tr><td><b>第 5 版</b></td><td>2026-12-07 13:16</td><td>B 表（照片名冊）一張限 20 位（含隊職員），超過自動接下一張，照片不縮小</td></tr><tr><td><b>第 4 版</b></td><td>2026-12-07 13:14</td><td>縣運版在學證明固定一頁 20 人，照片維持大張</td></tr><tr><td><b>第 3 版</b></td><td>2026-12-07 11:20</td><td>校長大章改用職銜簽名章（橫式），依原圖比例蓋上；安裝版一打開就滿版（F11 可切全螢幕）</td></tr><tr><td><b>第 2 版</b></td><td>2026-12-07 10:58</td><td>蓋校長大章時不印「校長」字樣、不畫格子</td></tr><tr><td><b>第 1 版</b></td><td>2026-12-07 10:54</td><td>大頭照一鍵去背（白底、淺藍底、淺灰底或自訂顏色，可批次處理）；可蓋校長大章；學校關防可調淡、放在文字後面</td></tr></table><p class="revnote">版本號都是 V1.9；看「第幾版」就知道是不是最新的。</p></div>
   <div class="card"><h3>V1.8</h3><ul><li>在學證明：縣運版（屏東縣格式，每頁 20 人）、臺南市版（每頁 10 人）</li><li>核章可選：承辦人・主任・校長／只蓋校長章／不放</li><li>數位版：上傳印章圖，關防自動壓在標題上</li><li>比賽報名改成 6 個分頁，不再一整頁很長</li></ul></div>
   <div class="card"><h3>V1.7</h3><ul><li>在學證明 Word：團體名冊、照片格式、個人三種</li><li>隊職員預設：領隊、總教練、教練 2 名、管理 1 名；每場可增減教練、管理、副領隊、防護員</li><li>顯示各賽事規程的職員名額</li></ul></div>
   <div class="card"><h3>V1.6</h3><ul><li>新增保險名冊 Excel（一張表，可加隊職員）</li><li>禁賽可直接填解禁日；每位球員按「禁賽」都會跳到設定區</li><li>1–12 月少棒、青少棒賽事總表，依地區分組、標示月份</li><li>每項賽事附規定摘要與規程連結</li><li>Windows 安裝版、Mac 安裝版</li></ul></div>
@@ -249,7 +249,7 @@ footer a{color:#fff}
 </div></section>
 
 <footer><div class="wrap">
- <b>棒球隊管理與報名系統 V1.9</b>　・　設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作　・　<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a><br>
+ <b>棒球隊管理與報名系統 V1.9 第 5 版</b>（2026-12-07 13:16 更新）　・　設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作　・　<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a><br>
  本程式免費使用，請勿拿來營利。<br>
  比賽規定以主辦單位當年公告為準，本系統整理僅供參考。資料只存在使用者自己的電腦，請定期備份並妥善保管學生個資。
 </div></footer>
