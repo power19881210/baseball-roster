@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>棒球隊管理與報名系統｜介紹與使用方法</title>
 <style>
-:root{--bg:#f3f7f1;--card:#fff;--ink:#1f2a22;--mut:#5f6f63;--line:#dfe7dc;--grass:#1f7a47;--deep:#17603a;--grass2:#e5f3e9;--clay:#d4652f;--clay2:#fdf0e8;--sky:#eaf4fb;--sh:0 1px 2px rgb(31 60 40/.05),0 8px 24px -12px rgb(31 60 40/.22)}
+:root{--bg:#f3f5f9;--card:#fff;--ink:#172133;--mut:#5f6f63;--line:#e0e5ee;--grass:#1e4a8c;--deep:#15366a;--grass2:#e7eef9;--clay:#d9433b;--clay2:#fdecea;--sky:#eaf4fb;--sh:0 1px 2px rgb(20 35 70/.05),0 8px 24px -12px rgb(20 35 70/.22)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:17px;line-height:1.75}
@@ -23,7 +23,7 @@ img,svg{max-width:100%}
 .top nav a{text-decoration:none;color:var(--mut);font-weight:700;font-size:15px;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .top nav a:hover{background:var(--grass2);color:var(--grass)}
 /* hero */
-.hero{background:linear-gradient(170deg,#1f7a47 0%,#17603a 58%,#2a6e44 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(170deg,#1e4a8c 0%,#15366a 58%,#2a6e44 100%);color:#fff;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgb(255 255 255/.045) 0 60px,transparent 60px 120px)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;padding-top:56px;padding-bottom:60px}
 .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:0 0 12px;font-weight:900}
@@ -48,7 +48,7 @@ h2 .k{display:inline-block;width:10px;height:26px;background:var(--clay);border-
 .card h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:10px}
 .card h3 .e{font-size:26px}
 .card p{margin:0;color:#3d4b41;font-size:16px}
-.card.wide{grid-column:1/-1}.card h3 small{font-size:14px;font-weight:700;color:#6a7a6e;margin-left:6px}.rev{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.rev th,.rev td{border-bottom:1px solid #dde5dc;padding:7px 8px;text-align:left;vertical-align:top}.rev th{background:#eef3ec;font-size:14px}.rev td:nth-child(-n+2){white-space:nowrap}.revnote{font-size:14px;color:#6a7a6e;margin:8px 0 0}@media(max-width:640px){.rev,.rev tbody,.rev tr,.rev td{display:block;width:auto}.rev tr:first-child{display:none}.rev tr{border-bottom:1px solid #dde5dc;padding:6px 0}.rev td{border:0;padding:2px 4px}.rev td:nth-child(2){color:#6a7a6e;font-size:13px}}.card ul{margin:6px 0 0;padding-left:20px;font-size:16px;color:#3d4b41}
+.card.wide{grid-column:1/-1}.card h3 small{font-size:14px;font-weight:700;color:#66718a;margin-left:6px}.rev{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.rev th,.rev td{border-bottom:1px solid #e0e5ee;padding:7px 8px;text-align:left;vertical-align:top}.rev th{background:#eef2f8;font-size:14px}.rev td:nth-child(-n+2){white-space:nowrap}.revnote{font-size:14px;color:#66718a;margin:8px 0 0}@media(max-width:640px){.rev,.rev tbody,.rev tr,.rev td{display:block;width:auto}.rev tr:first-child{display:none}.rev tr{border-bottom:1px solid #e0e5ee;padding:6px 0}.rev td{border:0;padding:2px 4px}.rev td:nth-child(2){color:#66718a;font-size:13px}}.card ul{margin:6px 0 0;padding-left:20px;font-size:16px;color:#3d4b41}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pill{display:inline-block;background:var(--grass2);color:var(--grass);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:800;margin:2px 4px 2px 0}
 .pill.c{background:var(--clay2);color:#a6461a}
@@ -111,7 +111,7 @@ footer a{color:#fff}
 
 <div class="hero" id="top"><div class="wrap">
  <div>
-  <span class="ver">V1.9 第 9 版（2026-12-08 09:45）・免費使用・資料不上傳</span>
+  <span class="ver">V2.0 第 1 版（2026-12-08 09:50）・免費使用・資料不上傳</span>
   <h1>國小、國中棒球隊<br><span style="white-space:nowrap">球員管理與比賽報名</span><br><span style="color:#ffd9c2">一套搞定</span></h1>
   <p>球員資料、大頭照、狀況紀錄放在一起；每場比賽勾選球員、填背號守位，就能輸出報名表、秩序冊、球員卡與授權書。資料只存在自己的電腦。</p>
   <div class="btns"><a class="btn pri" href="#dl">下載安裝</a><a class="btn ghost" href="#how">看使用方法</a></div>
@@ -139,12 +139,12 @@ footer a{color:#fff}
  <h2><span class="k"></span>下載與安裝</h2>
  <p class="lead">三種版本功能相同，都是下載到自己電腦使用，不需要上網、不用帳號，也不用付費。</p>
  <div class="dl">
-  <div class="card"><div class="os">🪟</div><h3>Windows 安裝版</h3><p>檔名：<b>棒球隊管理與報名系統_V1.9_Windows安裝版.exe</b></p>
-   <ul><li>雙擊安裝，不需要系統管理員權限</li><li>自動建立桌面與開始功能表捷徑</li><li>出現藍色「Windows 已保護您的電腦」：按<b>「其他資訊」→「仍要執行」</b></li></ul><a class="btn" href="https://github.com/power19881210/baseball-roster/releases/latest/download/BaseballRoster-Setup-1.9.0.exe">⬇ 下載 Windows 安裝版</a></div>
-  <div class="card"><div class="os">🍎</div><h3>Mac 安裝版</h3><p>檔名：<b>棒球隊管理與報名系統_V1.9_Mac.dmg</b>（Intel、M 系列都可用）</p>
-   <ul><li>打開 .dmg，把程式拖進「應用程式」</li><li>第一次開啟：在程式上<b>按右鍵 →「打開」</b></li><li>仍打不開：系統設定 → 隱私權與安全性 → 最下方「強制打開」</li></ul><a class="btn" href="https://github.com/power19881210/baseball-roster/releases/latest/download/BaseballRoster-1.9.0-mac.dmg">⬇ 下載 Mac 安裝版</a></div>
-  <div class="card"><div class="os">📁</div><h3>網頁檔（免安裝・離線）</h3><p>檔名：<b>棒球隊管理與報名系統_V1.9_網頁檔離線版.zip</b></p>
-   <ul><li>適合不能安裝程式的學校電腦</li><li>解壓縮後，雙擊資料夾裡的「棒球隊管理與報名系統.html」，用 Chrome、Edge 或 Safari 開啟</li><li>不需要網路；vendor 資料夾要和 html 放在一起</li><li>資料存在那個瀏覽器，清除瀏覽紀錄前請先備份</li></ul><a class="btn" href="download/BaseballRoster-1.9-web.zip" download="棒球隊管理與報名系統_V1.9_網頁檔離線版.zip">⬇ 下載網頁檔</a></div>
+  <div class="card"><div class="os">🪟</div><h3>Windows 安裝版</h3><p>檔名：<b>棒球隊管理與報名系統_V2.0_Windows安裝版.exe</b></p>
+   <ul><li>雙擊安裝，不需要系統管理員權限</li><li>自動建立桌面與開始功能表捷徑</li><li>出現藍色「Windows 已保護您的電腦」：按<b>「其他資訊」→「仍要執行」</b></li></ul><a class="btn" href="https://github.com/power19881210/baseball-roster/releases/latest/download/BaseballRoster-Setup-2.0.0.exe">⬇ 下載 Windows 安裝版</a></div>
+  <div class="card"><div class="os">🍎</div><h3>Mac 安裝版</h3><p>檔名：<b>棒球隊管理與報名系統_V2.0_Mac.dmg</b>（Intel、M 系列都可用）</p>
+   <ul><li>打開 .dmg，把程式拖進「應用程式」</li><li>第一次開啟：在程式上<b>按右鍵 →「打開」</b></li><li>仍打不開：系統設定 → 隱私權與安全性 → 最下方「強制打開」</li></ul><a class="btn" href="https://github.com/power19881210/baseball-roster/releases/latest/download/BaseballRoster-2.0.0-mac.dmg">⬇ 下載 Mac 安裝版</a></div>
+  <div class="card"><div class="os">📁</div><h3>網頁檔（免安裝・離線）</h3><p>檔名：<b>棒球隊管理與報名系統_V2.0_網頁檔離線版.zip</b></p>
+   <ul><li>適合不能安裝程式的學校電腦</li><li>解壓縮後，雙擊資料夾裡的「棒球隊管理與報名系統.html」，用 Chrome、Edge 或 Safari 開啟</li><li>不需要網路；vendor 資料夾要和 html 放在一起</li><li>資料存在那個瀏覽器，清除瀏覽紀錄前請先備份</li></ul><a class="btn" href="download/BaseballRoster-2.0-web.zip" download="棒球隊管理與報名系統_V2.0_網頁檔離線版.zip">⬇ 下載網頁檔</a></div>
  </div>
  <p class="warn" style="margin-top:18px">⚠ 安裝時跳出警告，是因為程式沒有購買數位簽章，不是病毒。下載按鈕打不開時，可到 <a href="https://github.com/power19881210/baseball-roster/releases/latest" target="_blank" rel="noopener">GitHub 下載頁</a>，或向分享給你的老師索取檔案。</p>
 </div></section>
@@ -230,7 +230,8 @@ footer a{color:#fff}
 <section class="alt" id="ver"><div class="wrap">
  <h2><span class="k"></span>版本紀錄</h2>
  <div class="grid">
-  <div class="card wide"><h3>V1.9 <small>目前：第 9 版（2026-12-08 09:45）</small></h3><table class="rev"><tr><th>小改版</th><th>日期與時間</th><th>內容</th></tr><tr><td><b>第 9 版</b></td><td>2026-12-08 09:45</td><td>比賽成績加入守備紀錄（守位、刺殺、助殺、失誤、守備率）與每場的狀況・評估（身體狀況、表現評分、評語）；「球員狀況」選某位球員可看他每場的比賽紀錄；左上角標題改成兩行整齊排列</td></tr><tr><td><b>第 8 版</b></td><td>2026-12-08 09:35</td><td>報名表守備位置預設只用投手、捕手、內野手、外野手（一壘、遊擊等印成內野手），可在「設定 → 一般」切換回細項</td></tr><tr><td><b>第 7 版</b></td><td>2026-12-08 09:30</td><td>校長大章置中、寬 10 公分；學校關防置中、預設更淡，下方文字不會被蓋到；在學證明、秩序冊可先預覽再下載；新增「比賽成績」：每場輸入打擊數據，自動算打擊率、上壘率、三振率，可匯出 Excel</td></tr><tr><td><b>第 6 版</b></td><td>2026-12-07 19:10</td><td>在學證明可自己勾選：要不要照片、身分證字號、出生日期、性別；要蓋哪些章（學校關防、承辦人、主任、校長）；校長用小章或大章；要不要畫印章格子</td></tr><tr><td><b>第 5 版</b></td><td>2026-12-07 13:16</td><td>B 表（照片名冊）一張限 20 位（含隊職員），超過自動接下一張，照片不縮小</td></tr><tr><td><b>第 4 版</b></td><td>2026-12-07 13:14</td><td>縣運版在學證明固定一頁 20 人，照片維持大張</td></tr><tr><td><b>第 3 版</b></td><td>2026-12-07 11:20</td><td>校長大章改用職銜簽名章（橫式），依原圖比例蓋上；安裝版一打開就滿版（F11 可切全螢幕）</td></tr><tr><td><b>第 2 版</b></td><td>2026-12-07 10:58</td><td>蓋校長大章時不印「校長」字樣、不畫格子</td></tr><tr><td><b>第 1 版</b></td><td>2026-12-07 10:54</td><td>大頭照一鍵去背（白底、淺藍底、淺灰底或自訂顏色，可批次處理）；可蓋校長大章；學校關防可調淡、放在文字後面</td></tr></table><p class="revnote">版本號都是 V1.9；看「第幾版」就知道是不是最新的。</p></div>
+  <div class="card wide"><h3>V2.0 <small>目前：第 1 版（2026-12-08 09:50）</small></h3><table class="rev"><tr><th>小改版</th><th>日期與時間</th><th>內容</th></tr><tr><td><b>第 1 版</b></td><td>2026-12-08 09:50</td><td>介面全面更新：深藍側欄＋棒球紅重點色，卡片、按鈕、分頁更清楚；首頁新增「常用功能」，一鍵到新增比賽、選球員、輸入比賽成績、在學證明、球員狀況、球員名單；側欄新增「比賽成績」；比賽分頁改成單排；Ctrl＋S（Mac ⌘＋S）快速儲存</td></tr></table></div>
+  <div class="card wide"><h3>V1.9 <small>最後：第 9 版（2026-12-08 09:45）</small></h3><table class="rev"><tr><th>小改版</th><th>日期與時間</th><th>內容</th></tr><tr><td><b>第 9 版</b></td><td>2026-12-08 09:45</td><td>比賽成績加入守備紀錄（守位、刺殺、助殺、失誤、守備率）與每場的狀況・評估（身體狀況、表現評分、評語）；「球員狀況」選某位球員可看他每場的比賽紀錄；左上角標題改成兩行整齊排列</td></tr><tr><td><b>第 8 版</b></td><td>2026-12-08 09:35</td><td>報名表守備位置預設只用投手、捕手、內野手、外野手（一壘、遊擊等印成內野手），可在「設定 → 一般」切換回細項</td></tr><tr><td><b>第 7 版</b></td><td>2026-12-08 09:30</td><td>校長大章置中、寬 10 公分；學校關防置中、預設更淡，下方文字不會被蓋到；在學證明、秩序冊可先預覽再下載；新增「比賽成績」：每場輸入打擊數據，自動算打擊率、上壘率、三振率，可匯出 Excel</td></tr><tr><td><b>第 6 版</b></td><td>2026-12-07 19:10</td><td>在學證明可自己勾選：要不要照片、身分證字號、出生日期、性別；要蓋哪些章（學校關防、承辦人、主任、校長）；校長用小章或大章；要不要畫印章格子</td></tr><tr><td><b>第 5 版</b></td><td>2026-12-07 13:16</td><td>B 表（照片名冊）一張限 20 位（含隊職員），超過自動接下一張，照片不縮小</td></tr><tr><td><b>第 4 版</b></td><td>2026-12-07 13:14</td><td>縣運版在學證明固定一頁 20 人，照片維持大張</td></tr><tr><td><b>第 3 版</b></td><td>2026-12-07 11:20</td><td>校長大章改用職銜簽名章（橫式），依原圖比例蓋上；安裝版一打開就滿版（F11 可切全螢幕）</td></tr><tr><td><b>第 2 版</b></td><td>2026-12-07 10:58</td><td>蓋校長大章時不印「校長」字樣、不畫格子</td></tr><tr><td><b>第 1 版</b></td><td>2026-12-07 10:54</td><td>大頭照一鍵去背（白底、淺藍底、淺灰底或自訂顏色，可批次處理）；可蓋校長大章；學校關防可調淡、放在文字後面</td></tr></table><p class="revnote">同一個版本號內，看「第幾版」就知道是不是最新的。</p></div>
   <div class="card"><h3>V1.8</h3><ul><li>在學證明：縣運版（屏東縣格式，每頁 20 人）、臺南市版（每頁 10 人）</li><li>核章可選：承辦人・主任・校長／只蓋校長章／不放</li><li>數位版：上傳印章圖，關防自動壓在標題上</li><li>比賽報名改成 6 個分頁，不再一整頁很長</li></ul></div>
   <div class="card"><h3>V1.7</h3><ul><li>在學證明 Word：團體名冊、照片格式、個人三種</li><li>隊職員預設：領隊、總教練、教練 2 名、管理 1 名；每場可增減教練、管理、副領隊、防護員</li><li>顯示各賽事規程的職員名額</li></ul></div>
   <div class="card"><h3>V1.6</h3><ul><li>新增保險名冊 Excel（一張表，可加隊職員）</li><li>禁賽可直接填解禁日；每位球員按「禁賽」都會跳到設定區</li><li>1–12 月少棒、青少棒賽事總表，依地區分組、標示月份</li><li>每項賽事附規定摘要與規程連結</li><li>Windows 安裝版、Mac 安裝版</li></ul></div>
@@ -250,7 +251,7 @@ footer a{color:#fff}
 </div></section>
 
 <footer><div class="wrap">
- <b>棒球隊管理與報名系統 V1.9 第 9 版</b>（2026-12-08 09:45 更新）　・　設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作　・　<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a><br>
+ <b>棒球隊管理與報名系統 V2.0 第 1 版</b>（2026-12-08 09:50 更新）　・　設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作　・　<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a><br>
  本程式免費使用，請勿拿來營利。<br>
  比賽規定以主辦單位當年公告為準，本系統整理僅供參考。資料只存在使用者自己的電腦，請定期備份並妥善保管學生個資。
 </div></footer>

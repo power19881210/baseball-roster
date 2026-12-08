@@ -1,4 +1,4 @@
-// 棒球隊管理與報名系統 V1.9 桌面程式（Electron）
+// 棒球隊管理與報名系統 V2.0 桌面程式（Electron）
 const { app, BrowserWindow, Menu, shell } = require('electron');
 const path = require('path');
 
