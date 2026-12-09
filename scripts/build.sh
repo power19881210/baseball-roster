@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 產生所有發布檔：
 #   app/index.html          ← 桌面版（Electron）用，CDN 改成本機 vendor/
+#   docs/app/               ← GitHub Pages 線上版（沿用桌面版與本機函式庫）
 #   dist/web/…_網頁檔離線版.zip、docs/download/BaseballRoster-X.Y-web.zip
 #   dist/web/…_網站安裝版.zip（PWA）
 # 唯一要手動改的原始檔是 src/index.html（線上 CDN 版）。
@@ -21,6 +22,12 @@ sed -e 's#https://cdn.jsdelivr.net/npm/docxtemplater@3.71.1/build/#vendor/#' \
     -e 's#https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/#vendor/dp/#' \
     src/index.html > app/index.html
 if grep -q 'cdn.jsdelivr' app/index.html; then echo "⚠ app/index.html 還有 CDN 網址，請在 build.sh 補對應"; exit 1; fi
+
+# GitHub Pages 從 docs/ 發布，線上版使用同站的函式庫。
+rm -rf docs/app/vendor
+mkdir -p docs/app
+cp app/index.html docs/app/index.html
+cp -r app/vendor docs/app/vendor
 
 # 2) 網頁檔離線版
 rm -rf dist/web && mkdir -p "dist/web/${NAME}_V$VER"
