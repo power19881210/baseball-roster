@@ -13,6 +13,7 @@
 | `main.js`、`package.json`、`build/` | Electron 桌面程式與圖示。視窗開啟時最大化，F11 切換全螢幕 |
 | `.github/workflows/build.yml` | 手動觸發，打包 Windows 安裝版 EXE 與 Mac DMG，發布到 Release `v<version>` |
 | `docs/index.html` | 介紹與使用方法網頁（GitHub Pages）。內含「版本紀錄」表 |
+| `docs/app/` | 由 `scripts/build.sh` 產生的 GitHub Pages 線上版，從介紹頁的「直接開啟系統」進入 |
 | `docs/download/` | 網頁檔離線版 zip（由 build.sh 產生） |
 | `pwa/` | 網站安裝版（PWA）素材：`head.html` 會插在 `<meta name="version">` 後面 |
 | `scripts/build.sh` | 產生 app/index.html、離線版 zip、PWA zip |
