@@ -1,0 +1,38 @@
+name: 打包 MSI 安裝檔
+# 手動執行：把某一版 Release 裡的 Setup.exe 取出程式檔，改包成只裝給目前使用者的 .msi，再傳回同一個 Release。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要加 MSI 的 Release 標籤，例如 v1.0.0'
+        required: true
+permissions:
+  contents: write
+jobs:
+  msi:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安裝打包工具
+        run: sudo apt-get update && sudo apt-get install -y wixl msitools p7zip-full
+      - name: 下載這一版的 Setup.exe 並取出程式檔
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'BaseballRoster-Setup-*.exe' -D dl
+          7z x -y -odl/x dl/*.exe > /dev/null
+          7z x -y -odl/app 'dl/x/$PLUGINSDIR/app-64.7z' > /dev/null
+          ls -la dl/app
+      - name: 做 MSI
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          V="${TAG#v}"
+          mkdir -p out
+          python3 -I tools/msi/build.py tools/msi/spec.json dl/app "$V" "out/BaseballRoster-Setup-${V}.msi"
+      - name: 上傳到 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release upload "$TAG" out/*.msi -R "$GITHUB_REPOSITORY" --clobber

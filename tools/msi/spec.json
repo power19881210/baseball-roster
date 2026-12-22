@@ -1,0 +1,3 @@
+{"id":"baseball","name":"棒球隊管理與報名系統","en":"BaseballRoster","exe":"棒球隊管理與報名系統.exe","desc":"國小棒球隊球員管理與比賽報名",
+ "dirname":"baseball-roster","regroot":"BaseballRoster","icon":"build/icon.ico","url":"https://power19881210.github.io/baseball-roster/",
+ "old_guid":"d34a2a0d-9cf5-5cb0-8dfc-215ca27f1a8e","aumid":"tw.baseball.roster"}
