@@ -30,6 +30,7 @@ gh workflow run build.yml -R power19881210/baseball-roster --ref main   # 打包
 
 - 只推 tag 不會觸發打包。workflow 是 `workflow_dispatch`，release 會覆蓋同版號的檔案。
 - 下載驗證：`gh release view v2.0.0 -R power19881210/baseball-roster`。
+- **Windows 安裝檔改用 MSI（2026-12-22 起）**：打包完成後，再手動執行 Actions「打包 MSI 安裝檔」（`.github/workflows/msi.yml`，輸入 tag 例如 `v2.0.0`），會把 Setup.exe 的程式檔改包成 `BaseballRoster-Setup-X.Y.0.msi` 傳回同一個 Release。`docs/index.html` 的 Windows 下載連結指向這個 .msi。打包腳本在 `tools/msi/`。
 - Mac 版**沒有**付費簽章（使用者不打算付費）。第一次開啟要到「系統設定 → 隱私權與安全性 → 仍要打開」。不要再建議付費簽章。
 
 ## 3. 版本規則（很重要）
@@ -38,7 +39,7 @@ gh workflow run build.yml -R power19881210/baseball-roster --ref main   # 打包
 - 每次發布視為同版號的「第 N 版」小改版，**要在兩個地方寫日期與時間（台灣時間）**：
   1. `src/index.html` 使用說明裡的版本紀錄 `<li><b>V2.0</b>（日期）：…`，在最後補一句改了什麼；
   2. `docs/index.html` 的 `#ver` 區：V2.0 表格最上面新增一列 `第 N 版｜YYYY-MM-DD HH:MM｜內容`，並同步更新三處「目前：第 N 版（時間）」（表格標題、頁首 `.ver`、頁尾）。
-- 升版時要改的地方：`src/index.html` 的 `<meta name="version">`、`.ver` 徽章、設定「關於」、頁尾、`d.appVer`、版本紀錄；`package.json` 的 version；`docs/index.html` 的下載檔名（`BaseballRoster-Setup-X.Y.0.exe`、`BaseballRoster-X.Y.0-mac.dmg`、`BaseballRoster-X.Y-web.zip`）；`安裝說明.txt`、`README.md`、`main.js` 的 V 字樣。
+- 升版時要改的地方：`src/index.html` 的 `<meta name="version">`、`.ver` 徽章、設定「關於」、頁尾、`d.appVer`、版本紀錄；`package.json` 的 version；`docs/index.html` 的下載檔名（`BaseballRoster-Setup-X.Y.0.msi`、`BaseballRoster-X.Y.0-mac.dmg`、`BaseballRoster-X.Y-web.zip`）；`安裝說明.txt`、`README.md`、`main.js` 的 V 字樣。
 
 ## 4. 架構重點
 
